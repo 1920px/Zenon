@@ -16,4 +16,13 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
+  server: {
+    proxy: {
+      "/api/cfx": {
+        target: "https://frontend.cfx-services.net/api/servers/single",
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/api\/cfx\//, "/"),
+      },
+    },
+  },
 });

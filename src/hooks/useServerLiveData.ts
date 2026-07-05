@@ -13,8 +13,8 @@ async function fetchSingleServer(
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(
-        `https://frontend.cfx-services.net/api/servers/single/${server.cfxEndpoint}`,
-        { signal: AbortSignal.timeout(8000) },
+        `/api/cfx/${server.cfxEndpoint}`,
+        { signal: AbortSignal.timeout(10000) },
       );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
