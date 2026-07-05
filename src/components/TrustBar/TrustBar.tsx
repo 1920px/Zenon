@@ -17,7 +17,7 @@ export function TrustBar() {
           ))}
         </div>
         <div className="text-zinc-500 font-mono text-[10px]">
-          SUPPORTED BY 12+ INDONESIAN FIVEM SERVERS
+          SUPPORTED BY {trustBarServers.length}+ INDONESIAN FIVEM SERVERS
         </div>
       </div>
     </div>

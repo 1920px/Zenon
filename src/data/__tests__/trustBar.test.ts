@@ -3,9 +3,9 @@ import { trustBarServers } from '../trustBar';
 import type { TrustBarServer } from '@/types';
 
 describe('trustBarServers', () => {
-  it('is an array with 3 items', () => {
+  it('is an array with 5 items', () => {
     expect(Array.isArray(trustBarServers)).toBe(true);
-    expect(trustBarServers).toHaveLength(3);
+    expect(trustBarServers).toHaveLength(5);
   });
 
   it('each item has a name', () => {

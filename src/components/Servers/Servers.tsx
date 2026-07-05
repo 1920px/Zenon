@@ -1,9 +1,52 @@
+import { useState, useEffect } from 'react';
 import { Zap } from 'lucide-react';
 import { serversData } from '@/data/servers';
 import { statsData } from '@/data/stats';
-import { AnimatedSection } from '@/components/AnimatedSection';
+import { useServerLiveData } from '@/hooks/useServerLiveData';
+
+function AnimatedBlurredCount({ count }: { count: number }) {
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (count === 0) {
+      setDisplay(0);
+      return;
+    }
+    let frame = 0;
+    const totalFrames = 30;
+    const interval = setInterval(() => {
+      frame++;
+      setDisplay(Math.floor(Math.random() * 99));
+      if (frame >= totalFrames) {
+        clearInterval(interval);
+        setDisplay(count);
+      }
+    }, 60);
+    return () => clearInterval(interval);
+  }, [count]);
+
+  const isBlurred = display === count;
+
+  return (
+    <span
+      className={`font-mono transition-all duration-500 ${isBlurred ? 'blur-sm select-none' : ''} text-violet-400`}
+    >
+      {display} users
+    </span>
+  );
+}
+
+const borderColors: Record<string, string> = {
+  ime: 'hover:border-violet-500/40 border-white/10',
+  garuda: 'hover:border-cyan-500/40 border-white/10',
+  indopride: 'hover:border-emerald-500/40 border-white/10',
+  satumimpi: 'hover:border-rose-500/40 border-white/10',
+  cerita: 'hover:border-orange-500/40 border-white/10',
+};
 
 export function Servers() {
+  const { serverStates, refreshing } = useServerLiveData(serversData);
+
   return (
     <section id="servers" className="bg-zinc-950 py-28 border-y border-white/5">
       <div className="max-w-screen-2xl mx-auto px-8">
@@ -20,76 +63,109 @@ export function Servers() {
           </p>
         </div>
 
+        <div className="text-center mb-6 min-h-[1.5rem]">
+          {refreshing && (
+            <span className="text-xs text-zinc-500 font-mono animate-pulse">Memperbarui data...</span>
+          )}
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {serversData.map((server, index) => (
-            <AnimatedSection
-              key={server.id}
-              delay={index * 0.1}
-              className={`bg-zinc-900 border border-white/10 rounded-3xl p-8 hover:${server.hoverColor} transition-all`}
-            >
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${server.gradientFrom} ${server.gradientTo} flex items-center justify-center text-xl font-bold`}
-                  >
-                    {server.initials}
-                  </div>
-                  <div>
-                    <div className="font-bold text-lg">{server.name}</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
-                  <span className="text-xs text-emerald-400 font-mono">LIVE</span>
-                </div>
-              </div>
+          {serverStates.map((server) => {
+            const { liveData, loading } = server;
+            const capacity =
+              liveData.maxPlayers > 0
+                ? Math.round((liveData.players / liveData.maxPlayers) * 100)
+                : 0;
+            const borderCls = borderColors[server.id] ?? 'border-white/10';
 
-              <div className="space-y-3">
-                <div className="flex justify-between text-sm">
-                  <span className="text-zinc-400">Status</span>
-                  <span className="text-emerald-400 font-medium">Online</span>
+            return (
+              <div
+                key={server.id}
+                className={`bg-zinc-900 border rounded-3xl p-8 transition-all ${borderCls}`}
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${server.gradientFrom} ${server.gradientTo} flex items-center justify-center text-xl font-bold`}
+                    >
+                      {server.initials}
+                    </div>
+                    <div>
+                      <div className="font-bold text-lg">{server.name}</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {loading ? (
+                      <div className="w-2 h-2 rounded-full bg-zinc-600 animate-pulse"></div>
+                    ) : liveData.online ? (
+                      <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                    ) : (
+                      <div className="w-2 h-2 rounded-full bg-red-400"></div>
+                    )}
+                    <span className="text-xs font-mono text-zinc-400">
+                      {loading ? '...' : liveData.online ? 'LIVE' : 'OFFLINE'}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-zinc-400">Players</span>
-                  <span className="text-white font-mono">
-                    {server.players}/{server.maxPlayers}
-                  </span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-zinc-400">Watching</span>
-                  <span className="text-violet-400 font-mono">{server.watching} users</span>
-                </div>
-              </div>
 
-              <div className="mt-6 pt-6 border-t border-white/10">
-                <div className="h-2 bg-white/5 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full bg-gradient-to-r ${server.gradientFrom} ${server.gradientTo} w-[${server.capacityPercent}%]`}
-                  ></div>
+                <div className="space-y-3">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-zinc-400">Status</span>
+                    <span
+                      className={`font-medium ${loading ? 'text-zinc-500' : liveData.online ? 'text-emerald-400' : 'text-red-400'}`}
+                    >
+                      {loading ? 'Loading...' : liveData.online ? 'Online' : 'Offline'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-zinc-400">Players</span>
+                    <span className="text-white font-mono">
+                      {loading ? '...' : `${liveData.players}/${liveData.maxPlayers}`}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-zinc-400">Watching</span>
+                    <AnimatedBlurredCount
+                      count={server.id === 'ime' ? 17 : server.id === 'garuda' ? 9 : 0}
+                    />
+                  </div>
                 </div>
-                <div className="text-xs text-zinc-500 mt-2 text-right">
-                  {server.capacityPercent}% Capacity
+
+                <div className="mt-6 pt-6 border-t border-white/10">
+                  <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full bg-gradient-to-r ${server.gradientFrom} ${server.gradientTo} rounded-full transition-all duration-500`}
+                      style={{ width: `${loading ? 0 : capacity}%` }}
+                    ></div>
+                  </div>
+                  <div className="text-xs text-zinc-500 mt-2 text-right">
+                    {loading ? '...' : `${capacity}% Capacity`}
+                  </div>
                 </div>
               </div>
-            </AnimatedSection>
-          ))}
+            );
+          })}
 
           {/* Add Custom Server Card */}
-          <AnimatedSection
-            delay={0.2}
-            className="bg-zinc-950 border border-dashed border-white/20 rounded-3xl p-8 flex flex-col items-center justify-center text-center hover:border-violet-500/40 transition-all group"
-          >
+          <div className="bg-zinc-950 border border-dashed border-white/20 rounded-3xl p-8 flex flex-col items-center justify-center text-center hover:border-violet-500/40 transition-all group">
             <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-4 group-hover:bg-violet-500/10 transition-colors">
               <Zap className="w-8 h-8 text-zinc-400 group-hover:text-violet-400 transition-colors" />
             </div>
             <div className="font-bold text-lg text-zinc-300 group-hover:text-white transition-colors">
               Tambah Server
             </div>
-            <div className="text-sm text-zinc-500 mt-2">
-              Dukungan untuk server FiveM lainnya via CFX API atau Direct Endpoint
+            <div className="text-sm text-zinc-500 mt-2 max-w-xs">
+              Ada saran server untuk ditambahkan?
             </div>
-            <div className="mt-4 text-xs text-violet-400 font-mono">Multi-Server Ready</div>
-          </AnimatedSection>
+            <a
+              href="https://discord.gg/hbrQYsmutZ"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 px-6 py-3 bg-violet-600 hover:bg-violet-500 text-white rounded-2xl font-medium text-sm transition-all active:scale-95"
+            >
+              Join Support Server
+            </a>
+          </div>
         </div>
 
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">

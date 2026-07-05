@@ -7,11 +7,13 @@ describe('TrustBar', () => {
     render(<TrustBar />);
     expect(screen.getByText('iMe RP')).toBeInTheDocument();
     expect(screen.getByText('Garuda Prime')).toBeInTheDocument();
-    expect(screen.getByText('Zenon Network')).toBeInTheDocument();
+    expect(screen.getByText('Indopride')).toBeInTheDocument();
+    expect(screen.getByText('Satu Mimpi')).toBeInTheDocument();
+    expect(screen.getByText('Cerita Roleplay')).toBeInTheDocument();
   });
 
-  it('renders the supporting text', () => {
+  it('renders the supporting text with dynamic count', () => {
     render(<TrustBar />);
-    expect(screen.getByText('SUPPORTED BY 12+ INDONESIAN FIVEM SERVERS')).toBeInTheDocument();
+    expect(screen.getByText(/SUPPORTED BY 5\+ INDONESIAN FIVEM SERVERS/)).toBeInTheDocument();
   });
 });

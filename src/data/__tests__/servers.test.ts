@@ -3,18 +3,30 @@ import { serversData } from '../servers';
 import type { ServerCard } from '@/types';
 
 describe('serversData', () => {
-  it('is an array with items', () => {
+  it('is an array with 5 items', () => {
     expect(Array.isArray(serversData)).toBe(true);
-    expect(serversData.length).toBeGreaterThan(0);
+    expect(serversData).toHaveLength(5);
   });
 
-  it('each server has required numeric fields', () => {
+  it('each server has required string fields', () => {
     serversData.forEach((s: ServerCard) => {
-      expect(typeof s.players).toBe('number');
-      expect(typeof s.maxPlayers).toBe('number');
-      expect(typeof s.watching).toBe('number');
-      expect(typeof s.capacityPercent).toBe('number');
-      expect(s.players).toBeLessThanOrEqual(s.maxPlayers);
+      expect(typeof s.id).toBe('string');
+      expect(s.id.length).toBeGreaterThan(0);
+      expect(typeof s.name).toBe('string');
+      expect(s.name.length).toBeGreaterThan(0);
+      expect(typeof s.initials).toBe('string');
+      expect(s.initials.length).toBeGreaterThan(0);
+      expect(typeof s.cfxEndpoint).toBe('string');
+      expect(s.cfxEndpoint.length).toBeGreaterThan(0);
     });
+  });
+
+  it('includes all expected servers', () => {
+    const names = serversData.map((s) => s.name);
+    expect(names).toContain('iMe RP');
+    expect(names).toContain('Garuda Prime');
+    expect(names).toContain('Indopride');
+    expect(names).toContain('Satu Mimpi');
+    expect(names).toContain('Cerita Roleplay');
   });
 });

@@ -33,18 +33,22 @@ export interface AntiSpamFeature {
   bgColor: string;
 }
 
-/** A server card in the support section */
+/** A server card in the support section (config only, live data from API) */
 export interface ServerCard {
   id: string;
   initials: string;
   name: string;
-  players: number;
-  maxPlayers: number;
-  watching: number;
-  capacityPercent: number;
   gradientFrom: string;
   gradientTo: string;
   hoverColor: string;
+  cfxEndpoint: string;
+}
+
+/** Live data fetched from CFX API */
+export interface ServerLiveData {
+  online: boolean;
+  players: number;
+  maxPlayers: number;
 }
 
 /** A stats row item */
