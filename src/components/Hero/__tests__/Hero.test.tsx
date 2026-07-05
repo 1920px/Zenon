@@ -22,7 +22,7 @@ describe('Hero', () => {
   it('renders REPO GITHUB link', () => {
     render(<Hero />);
     const link = screen.getByText('REPO GITHUB').closest('a');
-    expect(link).toHaveAttribute('href', 'https://github.com/1920px/Zenon-5M');
+    expect(link).toHaveAttribute('href', 'https://github.com/1920px/Zenon-lp');
   });
 
   it('renders server status preview card with player count', () => {

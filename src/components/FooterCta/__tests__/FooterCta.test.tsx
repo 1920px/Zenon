@@ -20,7 +20,7 @@ describe('FooterCta', () => {
   it('renders Source Code link', () => {
     render(<FooterCta />);
     const link = screen.getByText('Lihat Source Code').closest('a');
-    expect(link).toHaveAttribute('href', 'https://github.com/1920px/Zenon-5M');
+    expect(link).toHaveAttribute('href', 'https://github.com/1920px/Zenon-lp');
   });
 
   it('Invite button uses VITE_DISCORD_CLIENT_ID env variable', () => {

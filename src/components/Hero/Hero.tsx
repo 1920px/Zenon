@@ -41,7 +41,7 @@ export function Hero() {
             </motion.button>
 
             <motion.a
-              href="https://github.com/1920px/Zenon-5M"
+              href="https://github.com/1920px/Zenon-lp"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}

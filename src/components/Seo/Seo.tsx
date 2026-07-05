@@ -15,7 +15,7 @@ export function Seo() {
         content="Discord Bot paling canggih untuk FiveM. Multi-server, notifikasi DM otomatis, session duration, whitelist system."
       />
       <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://github.com/1920px/Zenon-5M" />
+      <meta property="og:url" content="https://github.com/1920px/Zenon-lp" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Zenon 5M - FiveM Player Monitor Discord Bot" />
       <meta

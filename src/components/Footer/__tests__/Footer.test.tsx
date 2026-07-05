@@ -11,7 +11,7 @@ describe('Footer', () => {
   it('renders GitHub link', () => {
     render(<Footer />);
     const link = screen.getByText('GitHub').closest('a');
-    expect(link).toHaveAttribute('href', 'https://github.com/1920px/Zenon-5M');
+    expect(link).toHaveAttribute('href', 'https://github.com/1920px/Zenon-lp');
   });
 
   it('renders version string', () => {
