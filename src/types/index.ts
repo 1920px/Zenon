@@ -38,7 +38,6 @@ export interface ServerCard {
   id: string;
   initials: string;
   name: string;
-  cfxCode: string;
   players: number;
   maxPlayers: number;
   watching: number;
@@ -54,9 +53,6 @@ export interface StatItem {
   label: string;
   color: string;
 }
-
-/** Tab filter type for commands */
-export type CommandTab = 'all' | 'whitelist' | 'owner';
 
 /** Trust bar server name */
 export interface TrustBarServer {

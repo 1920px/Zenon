@@ -1,4 +1,4 @@
-import { Bot, MessagesSquare, ExternalLink } from 'lucide-react';
+import { Bot, MessagesSquare } from 'lucide-react';
 import { navLinks } from '@/data/navLinks';
 
 export function Navbar() {
@@ -28,20 +28,10 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
-          <a
-            href="https://github.com/1920px/Zenon-lp"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-x-2 px-6 py-2.5 bg-white/5 hover:bg-white/10 rounded-2xl border border-white/10 transition-all active:scale-95"
-            aria-label="Buka repositori GitHub"
-          >
-            <ExternalLink className="w-4 h-4 text-slate-400" />
-            <span className="font-medium">GitHub</span>
-          </a>
           <button
             onClick={() =>
               window.open(
-                `https://discord.com/oauth2/authorize?client_id=${import.meta.env.VITE_DISCORD_CLIENT_ID}&scope=bot%20applications.commands&permissions=0`,
+                `https://discord.com/oauth2/authorize?client_id=${import.meta.env.VITE_DISCORD_CLIENT_ID}&permissions=68608&integration_type=0&scope=bot%20applications.commands`,
                 '_blank',
               )
             }

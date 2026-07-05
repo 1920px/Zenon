@@ -36,7 +36,7 @@ describe('App', () => {
 
   it('renders Servers section', () => {
     render(<App />);
-    expect(screen.getByText('Terintegrasi dengan Server FiveM Terpopuler')).toBeInTheDocument();
+    expect(screen.getByText('Terintegrasi dengan Server FiveM Populer')).toBeInTheDocument();
   });
 
   it('renders Footer heading', () => {

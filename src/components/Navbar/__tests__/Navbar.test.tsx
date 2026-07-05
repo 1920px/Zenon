@@ -21,12 +21,6 @@ describe('Navbar', () => {
     expect(screen.getByText('Server')).toBeInTheDocument();
   });
 
-  it('renders GitHub link', () => {
-    render(<Navbar />);
-    const githubLink = screen.getByText('GitHub').closest('a');
-    expect(githubLink).toHaveAttribute('href', 'https://github.com/1920px/Zenon-lp');
-  });
-
   it('renders Invite Bot button', () => {
     render(<Navbar />);
     expect(screen.getByText('Invite Bot')).toBeInTheDocument();

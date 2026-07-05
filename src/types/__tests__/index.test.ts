@@ -25,13 +25,6 @@ describe('Types', () => {
     expect(command).toHaveProperty('tag');
   });
 
-  it('CommandTab type accepts valid values', () => {
-    const tabs: string[] = ['all', 'whitelist', 'owner'];
-    tabs.forEach((tab) => {
-      expect(['all', 'whitelist', 'owner']).toContain(tab);
-    });
-  });
-
   it('WorkflowStep type has correct shape', () => {
     const step: Record<string, unknown> = {
       step: 1,
@@ -67,7 +60,6 @@ describe('Types', () => {
       id: 'ime',
       initials: 'iM',
       name: 'iMe RP',
-      cfxCode: 'zrvmg4',
       players: 142,
       maxPlayers: 256,
       watching: 17,

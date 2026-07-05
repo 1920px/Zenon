@@ -2,7 +2,7 @@
 
 Landing page untuk **Zenon 5M**, sebuah Discord bot monitor pemain FiveM yang canggih. Bot ini memantau server FiveM secara real-time, mengirim notifikasi DM otomatis saat pemain online/offline, dan mendukung multi-server monitoring.
 
-> ⚠️ Ini adalah **landing page** untuk promosi bot. Kode sumber bot Discord-nya sendiri ada di repositori [Zenon-5M](https://github.com/1920px/Zenon-lp).
+> ⚠️ Ini adalah **landing page** untuk promosi bot. Kode sumber bot Discord-nya sendiri bersifat private.
 
 ## Tech Stack
 

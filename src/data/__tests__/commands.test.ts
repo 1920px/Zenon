@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { commandsAll, commandsWhitelist, commandsOwner } from '../commands';
+import { commandsAll, commandsWhitelist } from '../commands';
 import type { Command } from '@/types';
 
 describe('commands', () => {
@@ -27,19 +27,6 @@ describe('commands', () => {
     it('each item has tag WHITELIST', () => {
       commandsWhitelist.forEach((c: Command) => {
         expect(c.tag).toBe('WHITELIST');
-      });
-    });
-  });
-
-  describe('commandsOwner', () => {
-    it('is an array with 2 items', () => {
-      expect(Array.isArray(commandsOwner)).toBe(true);
-      expect(commandsOwner).toHaveLength(2);
-    });
-
-    it('each item has tag OWNER', () => {
-      commandsOwner.forEach((c: Command) => {
-        expect(c.tag).toBe('OWNER');
       });
     });
   });

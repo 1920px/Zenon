@@ -12,7 +12,7 @@ export function Servers() {
             SERVER SUPPORT
           </div>
           <h2 className="text-5xl font-semibold tracking-tight mb-4">
-            Terintegrasi dengan Server FiveM Terpopuler
+            Terintegrasi dengan Server FiveM Populer
           </h2>
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
             Zenon-5M mendukung multi-server monitoring. Pantau beberapa server FiveM favoritmu dalam
@@ -36,7 +36,6 @@ export function Servers() {
                   </div>
                   <div>
                     <div className="font-bold text-lg">{server.name}</div>
-                    <div className="text-xs text-zinc-500 font-mono">CFX: {server.cfxCode}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5">

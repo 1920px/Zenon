@@ -1,73 +1,51 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { commandsAll, commandsWhitelist, commandsOwner } from '@/data/commands';
-import type { CommandTab } from '@/types';
+import { commandsAll, commandsWhitelist } from '@/data/commands';
+
+type SimpleTab = 'all' | 'whitelist';
 
 export function Commands() {
-  const [activeTab, setActiveTab] = useState<CommandTab>('all');
+  const [activeTab, setActiveTab] = useState<SimpleTab>('all');
 
-  const commands =
-    activeTab === 'all' ? commandsAll : activeTab === 'whitelist' ? commandsWhitelist : commandsOwner;
+  const commands = activeTab === 'all' ? commandsAll : commandsWhitelist;
 
-  const tabs: { key: CommandTab; label: string }[] = [
+  const tabs: { key: SimpleTab; label: string }[] = [
     { key: 'all', label: 'Public' },
     { key: 'whitelist', label: 'Whitelist' },
-    { key: 'owner', label: 'Owner' },
   ];
 
-  const tabClass = (key: CommandTab) => {
+  const tabClass = (key: SimpleTab) => {
     if (activeTab !== key) return 'bg-zinc-900 text-zinc-400 hover:text-white border border-white/10';
-    switch (key) {
-      case 'all':
-        return 'bg-violet-600 text-white';
-      case 'whitelist':
-        return 'bg-amber-500 text-black';
-      case 'owner':
-        return 'bg-red-500 text-white';
-    }
+    return key === 'all' ? 'bg-violet-600 text-white' : 'bg-amber-500 text-black';
   };
 
   const badgeClass = (tag: string) => {
     switch (tag) {
       case 'WHITELIST':
         return 'bg-amber-400 text-black';
-      case 'OWNER':
-        return 'bg-red-400 text-white';
       default:
         return 'bg-zinc-800 text-zinc-400';
     }
   };
 
   return (
-    <section id="commands" className="max-w-screen-2xl mx-auto px-8 py-28">
-      <div className="grid md:grid-cols-12 gap-16">
+    <section id="commands" className="max-w-screen-2xl mx-auto px-4 sm:px-8 py-16 sm:py-28">
+      <div className="grid md:grid-cols-12 gap-8 md:gap-16">
         <div className="md:col-span-5">
-          <div className="sticky top-24">
-            <div className="text-violet-400 font-mono text-sm mb-2">SLASH COMMANDS</div>
-            <h2 className="text-6xl font-semibold tracking-[-2px] leading-none mb-8">
+          <div className="md:sticky md:top-24">
+            <div className="text-violet-400 font-mono text-xs sm:text-sm mb-2">SLASH COMMANDS</div>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-[-2px] leading-none mb-6 md:mb-8">
               Powerful.
               <br />
               Simple.
               <br />
               Intuitive.
             </h2>
-            <p className="text-zinc-400 text-lg">
+            <p className="text-zinc-400 text-base sm:text-lg">
               Semua command menggunakan Discord Slash Commands dengan autocomplete untuk server.
             </p>
 
-            <div className="mt-12 flex items-center gap-4 text-sm">
-              <div className="px-4 py-2 bg-white/5 rounded-2xl border border-white/10">
-                ALL USERS
-              </div>
-              <div className="px-4 py-2 bg-amber-400/10 text-amber-400 rounded-2xl border border-amber-400/30">
-                WHITELIST ONLY
-              </div>
-              <div className="px-4 py-2 bg-red-400/10 text-red-400 rounded-2xl border border-red-400/30">
-                OWNER
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-2">
+            <div className="mt-6 md:mt-8 flex flex-wrap gap-2">
               {tabs.map((tab) => (
                 <button
                   key={tab.key}
@@ -82,39 +60,39 @@ export function Commands() {
         </div>
 
         <div className="md:col-span-7">
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {commands.map((command, i) => (
               <motion.div
                 key={command.cmd}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.04 }}
-                className="bg-zinc-900 border border-white/10 rounded-3xl p-7 flex gap-6 items-start group hover:border-violet-500/40 transition-colors"
+                className="bg-zinc-900 border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col sm:flex-row gap-3 sm:gap-6 items-start group hover:border-violet-500/40 transition-colors"
               >
-                <div className="font-mono text-violet-400 text-sm bg-black px-4 py-2.5 rounded-2xl border border-violet-500/30 mt-0.5 whitespace-nowrap">
+                <div className="font-mono text-violet-400 text-xs sm:text-sm bg-black px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl border border-violet-500/30 whitespace-nowrap overflow-x-auto max-w-full">
                   {command.cmd}
                 </div>
-                <div className="flex-1">
-                  <div className="text-lg">{command.desc}</div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-base sm:text-lg break-words">{command.desc}</div>
                   <div
-                    className={`inline-block mt-4 text-[10px] px-3 py-1 rounded-full ${badgeClass(command.tag)}`}
+                    className={`inline-block mt-2 sm:mt-4 text-[10px] px-3 py-1 rounded-full ${badgeClass(command.tag)}`}
                   >
                     {command.tag}
                   </div>
                 </div>
-                <div className="text-emerald-400 opacity-0 group-hover:opacity-100 transition-all translate-x-2 group-hover:translate-x-0">
+                <div className="hidden sm:block text-emerald-400 opacity-0 group-hover:opacity-100 transition-all translate-x-2 group-hover:translate-x-0 shrink-0">
                   →
                 </div>
               </motion.div>
             ))}
           </div>
 
-          <div className="mt-8 bg-zinc-900 border border-white/10 rounded-3xl p-6">
-            <div className="text-sm text-zinc-400 mb-3">
+          <div className="mt-6 sm:mt-8 bg-zinc-900 border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+            <div className="text-xs sm:text-sm text-zinc-400 mb-3">
               🎮 Tombol navigasi interaktif saat <code className="text-violet-400">/5m players</code>
               :
             </div>
-            <div className="flex flex-wrap gap-2 text-xs font-mono">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2 text-xs font-mono">
               {[
                 '◀️ Prev',
                 '📋 1/8',

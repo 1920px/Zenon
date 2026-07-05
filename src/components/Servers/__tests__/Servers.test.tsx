@@ -5,7 +5,7 @@ import { Servers } from '../Servers';
 describe('Servers', () => {
   it('renders section title', () => {
     render(<Servers />);
-    expect(screen.getByText('Terintegrasi dengan Server FiveM Terpopuler')).toBeInTheDocument();
+    expect(screen.getByText('Terintegrasi dengan Server FiveM Populer')).toBeInTheDocument();
   });
 
   it('renders server cards', () => {

@@ -8,12 +8,6 @@ describe('Footer', () => {
     expect(screen.getByText(/2026 Zenon 5M/)).toBeInTheDocument();
   });
 
-  it('renders GitHub link', () => {
-    render(<Footer />);
-    const link = screen.getByText('GitHub').closest('a');
-    expect(link).toHaveAttribute('href', 'https://github.com/1920px/Zenon-lp');
-  });
-
   it('renders version string', () => {
     render(<Footer />);
     expect(screen.getByText(/v2.4.1/)).toBeInTheDocument();

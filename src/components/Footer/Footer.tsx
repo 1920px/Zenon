@@ -5,17 +5,11 @@ export function Footer() {
         <div>© 2026 Zenon 5M. All rights reserved.</div>
         <div className="flex items-center gap-x-6">
           <a
-            href="https://github.com/1920px/Zenon-lp"
+            href="https://discord.gg/hbrQYsmutZ"
             className="hover:text-white transition"
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub
-          </a>
-          <a href="#" className="hover:text-white transition">
-            Documentation
-          </a>
-          <a href="#" className="hover:text-white transition">
             Support Server
           </a>
         </div>

@@ -19,12 +19,6 @@ describe('Hero', () => {
     expect(screen.getByText('LIHAT FITUR')).toBeInTheDocument();
   });
 
-  it('renders REPO GITHUB link', () => {
-    render(<Hero />);
-    const link = screen.getByText('REPO GITHUB').closest('a');
-    expect(link).toHaveAttribute('href', 'https://github.com/1920px/Zenon-lp');
-  });
-
   it('renders server status preview card with player count', () => {
     render(<Hero />);
     expect(screen.getByText('142')).toBeInTheDocument();
@@ -34,11 +28,5 @@ describe('Hero', () => {
     render(<Hero />);
     expect(screen.getAllByText('IlyasGanteng').length).toBeGreaterThan(0);
     expect(screen.getByText('ONLINE')).toBeInTheDocument();
-  });
-
-  it('renders uptime stat', () => {
-    render(<Hero />);
-    expect(screen.getByText('98.4%')).toBeInTheDocument();
-    expect(screen.getByText('UPTIME')).toBeInTheDocument();
   });
 });

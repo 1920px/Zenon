@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Play, ArrowRight, Star, ExternalLink, Bell } from 'lucide-react';
+import { Play, ArrowRight, Bell } from 'lucide-react';
 
 export function Hero() {
   return (
@@ -39,39 +39,12 @@ export function Hero() {
               LIHAT FITUR
               <Play className="w-5 h-5 group-hover:translate-x-0.5 transition" />
             </motion.button>
-
-            <motion.a
-              href="https://github.com/1920px/Zenon-lp"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
-              className="flex items-center gap-x-3 border border-white/30 hover:border-white/60 px-8 py-4 rounded-3xl font-medium transition-colors"
-            >
-              <ExternalLink className="w-5 h-5" />
-              REPO GITHUB
-            </motion.a>
           </div>
 
           <div className="flex items-center gap-x-8 text-sm pt-4">
-            <div className="flex items-center gap-x-3">
-              <div className="flex -space-x-4">
-                <div className="w-7 h-7 bg-zinc-800 border-2 border-[#0a0a0f] rounded-full flex items-center justify-center text-[10px]">
-                  🇮🇩
-                </div>
-                <div className="w-7 h-7 bg-violet-500 border-2 border-[#0a0a0f] rounded-full"></div>
-              </div>
-              <div>
-                <div className="font-mono text-emerald-400">98.4%</div>
-                <div className="text-xs text-zinc-500">UPTIME</div>
-              </div>
-            </div>
-
             <div className="h-8 w-px bg-white/10"></div>
 
             <div className="flex items-center gap-x-6 text-xs uppercase tracking-widest">
-              <div className="flex items-center gap-x-2">
-                <Star className="w-4 h-4 text-yellow-400" /> 4.98
-              </div>
               <div>POWERED BY DISCORD.JS v14</div>
               <div>NODE.JS</div>
             </div>

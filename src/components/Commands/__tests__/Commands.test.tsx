@@ -1,6 +1,25 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Commands } from '../Commands';
+
+// Mock framer-motion
+vi.mock('framer-motion', () => ({
+  motion: {
+    div: ({ children, ...props }: any) => {
+      const { whileHover, whileTap, whileInView, initial, animate, exit, variants, transition, viewport, ...rest } = props;
+      return <div {...rest}>{children}</div>;
+    },
+    button: ({ children, ...props }: any) => {
+      const { whileHover, whileTap, whileInView, initial, animate, exit, variants, transition, viewport, ...rest } = props;
+      return <button {...rest}>{children}</button>;
+    },
+    a: ({ children, ...props }: any) => {
+      const { whileHover, whileTap, whileInView, initial, animate, exit, variants, transition, viewport, ...rest } = props;
+      return <a {...rest}>{children}</a>;
+    },
+  },
+  AnimatePresence: ({ children }: any) => <>{children}</>,
+}));
 
 describe('Commands', () => {
   it('renders section title', () => {
@@ -10,11 +29,11 @@ describe('Commands', () => {
     expect(screen.getByText(/Intuitive/)).toBeInTheDocument();
   });
 
-  it('renders tab buttons', () => {
+  it('renders tab buttons (Public & Whitelist only)', () => {
     render(<Commands />);
     expect(screen.getByText('Public')).toBeInTheDocument();
     expect(screen.getByText('Whitelist')).toBeInTheDocument();
-    expect(screen.getByText('Owner')).toBeInTheDocument();
+    expect(screen.queryByText('Owner')).not.toBeInTheDocument();
   });
 
   it('shows all commands by default', () => {
@@ -28,12 +47,6 @@ describe('Commands', () => {
     fireEvent.click(screen.getByText('Whitelist'));
     expect(screen.getByText('/5m watch <nama> [server]')).toBeInTheDocument();
     expect(screen.queryByText('/5m help')).not.toBeInTheDocument();
-  });
-
-  it('clicking Owner tab shows owner commands', () => {
-    render(<Commands />);
-    fireEvent.click(screen.getByText('Owner'));
-    expect(screen.getByText('/5m stats')).toBeInTheDocument();
   });
 
   it('section has id="commands"', () => {

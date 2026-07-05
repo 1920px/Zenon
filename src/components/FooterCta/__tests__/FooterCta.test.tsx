@@ -17,12 +17,6 @@ describe('FooterCta', () => {
     expect(screen.getByText('INVITE BOT SEKARANG')).toBeInTheDocument();
   });
 
-  it('renders Source Code link', () => {
-    render(<FooterCta />);
-    const link = screen.getByText('Lihat Source Code').closest('a');
-    expect(link).toHaveAttribute('href', 'https://github.com/1920px/Zenon-lp');
-  });
-
   it('Invite button uses VITE_DISCORD_CLIENT_ID env variable', () => {
     const openMock = vi.spyOn(window, 'open').mockImplementation(() => null);
     render(<FooterCta />);
