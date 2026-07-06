@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import App from '../App';
 
@@ -7,6 +7,10 @@ describe('App', () => {
     vi.stubEnv('VITE_DISCORD_CLIENT_ID', 'test_client_id');
     Element.prototype.scrollIntoView = vi.fn();
     vi.spyOn(window, 'open').mockImplementation(() => null);
+  });
+
+  afterEach(() => {
+    window.location.hash = '';
   });
 
   it('renders Navbar brand', () => {
@@ -47,5 +51,17 @@ describe('App', () => {
   it('renders copyright in footer', () => {
     render(<App />);
     expect(screen.getByText(/2026 Zenon 5M/)).toBeInTheDocument();
+  });
+
+  it('renders Privacy Policy page on #/privacy route', () => {
+    window.location.hash = '#/privacy';
+    render(<App />);
+    expect(screen.getByText('Privacy Policy')).toBeInTheDocument();
+  });
+
+  it('renders Terms of Service page on #/terms route', () => {
+    window.location.hash = '#/terms';
+    render(<App />);
+    expect(screen.getByText('Terms of Service')).toBeInTheDocument();
   });
 });

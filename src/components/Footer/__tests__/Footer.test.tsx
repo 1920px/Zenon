@@ -12,4 +12,16 @@ describe('Footer', () => {
     render(<Footer />);
     expect(screen.getByText(/v2.4.1/)).toBeInTheDocument();
   });
+
+  it('renders Privacy Policy link', () => {
+    render(<Footer />);
+    const link = screen.getByText('Privacy Policy').closest('a');
+    expect(link).toHaveAttribute('href', '#/privacy');
+  });
+
+  it('renders Terms of Service link', () => {
+    render(<Footer />);
+    const link = screen.getByText('Terms of Service').closest('a');
+    expect(link).toHaveAttribute('href', '#/terms');
+  });
 });

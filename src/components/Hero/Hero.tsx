@@ -45,8 +45,18 @@ export function Hero() {
             <div className="h-8 w-px bg-white/10"></div>
 
             <div className="flex items-center gap-x-6 text-xs uppercase tracking-widest">
-              <div>POWERED BY DISCORD.JS v14</div>
-              <div>NODE.JS</div>
+              <div className="flex items-center gap-x-1.5">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-violet-400" aria-hidden="true">
+                  <path d="M19.73 4.87a18.2 18.2 0 0 0-4.6-1.44c-.21.4-.4.8-.58 1.21-1.69-.25-3.4-.25-5.1 0-.18-.41-.37-.82-.59-1.21-1.6.27-3.14.82-4.6 1.44A19.04 19.04 0 0 0 .96 17.7a18.43 18.43 0 0 0 5.63 2.87c.46-.62.86-1.28 1.2-1.98-.65-.25-1.29-.55-1.9-.92.17-.12.32-.24.47-.37 3.58 1.64 7.7 1.64 11.28 0 .15.13.3.25.47.37-.6.36-1.25.66-1.9.92.34.7.74 1.36 1.2 1.98 2.07-.63 3.95-1.6 5.63-2.87.38-5.24-1.28-10.31-3.31-12.83M8.3 15.12c-1.1 0-2-.98-2-2.17s.88-2.17 2-2.17c1.1 0 2 .98 2 2.17s-.88 2.17-2 2.17m7.4 0c-1.1 0-2-.98-2-2.17s.88-2.17 2-2.17c1.1 0 2 .98 2 2.17s-.88 2.17-2 2.17"/>
+                </svg>
+                POWERED BY DISCORD.JS v14
+              </div>
+              <div className="flex items-center gap-x-1.5">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-emerald-400" aria-hidden="true">
+                  <path d="M12.001 1.5a1.7 1.7 0 0 0-.734.166l-8.36 4.16a1.6 1.6 0 0 0-.906 1.45v8.96a1.6 1.6 0 0 0 .906 1.45l8.36 4.16a1.7 1.7 0 0 0 1.468 0l8.36-4.16a1.6 1.6 0 0 0 .906-1.45V7.276a1.6 1.6 0 0 0-.906-1.45l-8.36-4.16A1.7 1.7 0 0 0 12 1.5m.002 1.924a.06.06 0 0 1 .03.007l7.64 3.802a.05.05 0 0 1 .027.044v7.452c0 .04-.03.07-.07.07a.06.06 0 0 1-.03-.007l-3.38-1.68a.45.45 0 0 1-.23-.38V10.42c0-.44-.35-.8-.8-.8h-1.54c-.44 0-.8.36-.8.8v2.05c0 .44.36.8.8.8h.46l-1.17.6a.06.06 0 0 1-.06 0l-3.37-1.68a.05.05 0 0 1-.03-.04v-3.38a.06.06 0 0 1 .03-.05l7.6-3.78a.06.06 0 0 1 .03-.006"/>
+                </svg>
+                NODE.JS
+              </div>
             </div>
           </div>
         </div>
@@ -68,7 +78,7 @@ export function Hero() {
                   <div className="w-1.5 h-1.5 bg-current rounded-full animate-ping"></div>
                   LIVE
                 </div>
-                <div className="font-mono text-zinc-400">iMe RP</div>
+                <div className="font-mono text-zinc-400">Server Favorit Kamu</div>
               </div>
 
               <div className="space-y-4 mb-6">
@@ -152,7 +162,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-12 left-1/2 flex flex-col items-center gap-y-1 text-xs opacity-40">
+      <div className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-y-1 text-xs opacity-40">
         <div>SCROLL TO EXPLORE</div>
         <ArrowRight className="rotate-90 w-4" />
       </div>

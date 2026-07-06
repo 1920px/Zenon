@@ -35,9 +35,6 @@ export function FooterCta() {
             </motion.button>
           </div>
 
-          <div className="text-xs text-zinc-500 mt-12">
-            Made for the Indonesian FiveM community
-          </div>
         </div>
       </div>
     </div>

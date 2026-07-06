@@ -3,7 +3,13 @@ export function Footer() {
     <footer className="border-t border-white/10 py-8 text-center text-xs text-zinc-500">
       <div className="max-w-screen-2xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-y-4">
         <div>© 2026 Zenon 5M. All rights reserved.</div>
-        <div className="flex items-center gap-x-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <a href="#/privacy" className="hover:text-white transition">
+            Privacy Policy
+          </a>
+          <a href="#/terms" className="hover:text-white transition">
+            Terms of Service
+          </a>
           <a
             href="https://discord.gg/hbrQYsmutZ"
             className="hover:text-white transition"
