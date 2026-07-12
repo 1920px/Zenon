@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 
 interface LegalPageProps {
@@ -8,6 +8,10 @@ interface LegalPageProps {
 }
 
 export function LegalPage({ title, lastUpdated, children }: LegalPageProps) {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#0a0a0f] text-white">
       <div className="max-w-3xl mx-auto px-6 sm:px-8 py-16 sm:py-24">
