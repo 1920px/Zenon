@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_DISCORD_CLIENT_ID: string;
+  readonly VITE_DISCORD_SUPPORT_INVITE: string;
 }
 
 interface ImportMeta {

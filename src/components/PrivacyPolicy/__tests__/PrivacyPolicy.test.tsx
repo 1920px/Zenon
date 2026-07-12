@@ -22,4 +22,14 @@ describe('PrivacyPolicy', () => {
     render(<PrivacyPolicy />);
     expect(screen.getAllByText(/whitelist/i).length).toBeGreaterThan(0);
   });
+
+  it('mentions OOC data classification', () => {
+    render(<PrivacyPolicy />);
+    expect(screen.getAllByText(/OOC/i).length).toBeGreaterThan(0);
+  });
+
+  it('mentions mixing warning', () => {
+    render(<PrivacyPolicy />);
+    expect(screen.getAllByText(/mixing/i).length).toBeGreaterThan(0);
+  });
 });

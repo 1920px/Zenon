@@ -22,4 +22,17 @@ describe('TermsOfService', () => {
     render(<TermsOfService />);
     expect(screen.getAllByText(/tanggung jawab/i).length).toBeGreaterThan(0);
   });
+
+  it('mentions mixing/IC/OOC rules', () => {
+    render(<TermsOfService />);
+    expect(screen.getAllByText(/mixing/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/OOC/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/IC/i).length).toBeGreaterThan(0);
+  });
+
+  it('lists mixing violation examples', () => {
+    render(<TermsOfService />);
+    expect(screen.getAllByText(/watchlist/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/DM/i).length).toBeGreaterThan(0);
+  });
 });

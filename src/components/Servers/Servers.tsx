@@ -158,7 +158,7 @@ export function Servers() {
               Ada saran server untuk ditambahkan?
             </div>
             <a
-              href="https://discord.gg/hbrQYsmutZ"
+              href={import.meta.env.VITE_DISCORD_SUPPORT_INVITE}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 inline-flex items-center gap-2 px-6 py-3 bg-violet-600 hover:bg-violet-500 text-white rounded-2xl font-medium text-sm transition-all active:scale-95"

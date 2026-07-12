@@ -11,7 +11,7 @@ export function Footer() {
             Terms of Service
           </a>
           <a
-            href="https://discord.gg/hbrQYsmutZ"
+            href={import.meta.env.VITE_DISCORD_SUPPORT_INVITE}
             className="hover:text-white transition"
             target="_blank"
             rel="noopener noreferrer"
