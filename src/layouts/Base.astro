@@ -5,8 +5,8 @@ import Footer from '../components/Footer.astro';
 import { EsterLizebeth } from '../data/site';
 import { currentSiteEnv } from '../lib/env';
 
-interface Props { title: string; description: string; path?: string }
-const { title, description, path = '/' } = Astro.props;
+interface Props { title: string; description: string; path?: string; noindex?: boolean }
+const { title, description, path = '/', noindex = false } = Astro.props;
 const canonical = new URL(path, EsterLizebeth.siteUrl).toString();
 const ogImage = new URL('/og.png', EsterLizebeth.siteUrl).toString();
 const env = currentSiteEnv();
@@ -19,6 +19,7 @@ const env = currentSiteEnv();
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={EsterLizebeth.author} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />

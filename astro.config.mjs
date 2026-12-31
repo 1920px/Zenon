@@ -6,5 +6,5 @@ export default defineConfig({
   site: 'https://zenon.my.id',
   output: 'static',
   integrations: [sitemap()],
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });

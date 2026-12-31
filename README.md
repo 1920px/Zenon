@@ -55,6 +55,7 @@ Izin penambahan bot Discord saat ini `68608`, satu konstanta di `src/data/site.t
 - Build command: `npm run build`
 - Build output directory: `dist`
 - Isi env di atas di pengaturan Pages (Production dan Preview).
+- Header keamanan diatur di `public/_headers` dan ikut ter-deploy bersama output statis.
 
 ## Struktur
 
@@ -63,7 +64,7 @@ Izin penambahan bot Discord saat ini `68608`, satu konstanta di `src/data/site.t
   Button, InviteButton, Icon, SectionHeader, Card, CommandDemo, Nav,
   Footer, PriceCard, CommandRow, FaqItem, LegalHeading.
 - `src/layouts/` — layout dasar (meta/SEO/analytics) dan layout legal.
-- `src/pages/` — `/`, `/privacy`, `/terms`.
+- `src/pages/` — `/`, `/privacy`, `/terms`, dan halaman `404`.
 - `tests/` — test fakta harga/perintah dan env.
 - `docs/panduan-kode.md` — pilihan teknis dan sumber dokumentasi resminya.
 - `scripts/check-osv.mjs` — audit CVE segar atas `package-lock.json` via OSV.

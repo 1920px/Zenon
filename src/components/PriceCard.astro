@@ -1,9 +1,9 @@
 ---
 import InviteButton from './InviteButton.astro';
-interface Props { tag: string; title: string; body: string; main?: boolean; altTag?: boolean; delay?: number }
-const { tag, title, body, main = false, altTag = false, delay = 0 } = Astro.props;
+interface Props { tag: string; title: string; body: string; main?: boolean; altTag?: boolean; delayClass?: string }
+const { tag, title, body, main = false, altTag = false, delayClass } = Astro.props;
 ---
-<article class:list={['card', 'reveal', main && 'card-main']} style={`--d:${delay}s`}>
+<article class:list={['card', 'reveal', main && 'card-main', delayClass]}>
   <p class:list={['tag', altTag && 'alt']}>{tag}</p>
   <h3>{title}</h3>
   <p class="for">{body}</p>

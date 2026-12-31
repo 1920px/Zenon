@@ -30,7 +30,7 @@ const [pantauan2, pantauan5] = prices.pantauan;
   <section class="block" id="fitur"><div class="wrap">
     <SectionHeader title="Admin tidak perlu lagi ditanya siapa yang online." body="Semua lewat perintah slash di channel yang kamu tentukan, tidak perlu membuka panel lain." />
     <div class="grid3">
-      {features.map((f, i) => <Card icon={f.icon} title={f.title} body={f.body} delay={i * 0.07} />)}
+      {features.map((f, i) => <Card icon={f.icon} title={f.title} body={f.body} delayStep={i} />)}
     </div>
   </div></section>
 
@@ -38,8 +38,8 @@ const [pantauan2, pantauan5] = prices.pantauan;
     <SectionHeader title="Invite, /premium, /channel — selesai di Discord." body="Dari invite sampai anggota bisa cek pemain, semuanya tetap di Discord." />
     <div class="grid3">
       <article class="how-step reveal"><div class="num">1</div><h3>Invite Zenon-5M</h3><p>Tambahkan Zenon-5M ke server Discord kamu lewat tombol Invite di halaman ini.</p></article>
-      <article class="how-step reveal" style="--d:.08s"><div class="num">2</div><h3>Aktifkan uji coba atau berlangganan</h3><p>Admin membuka <code>/premium</code> untuk mengaktifkan uji coba gratis selama 3 hari atau membeli Premium dengan pembayaran QRIS melalui Fansku.</p></article>
-      <article class="how-step reveal" style="--d:.16s"><div class="num">3</div><h3>Tentukan channel</h3><p>Admin menjalankan <code>/channel</code> pada channel tujuan. Setelah channel ditetapkan, anggota dapat menggunakan <code>/player</code> dan perintah lainnya.</p></article>
+      <article class="how-step reveal delay-08"><div class="num">2</div><h3>Aktifkan uji coba atau berlangganan</h3><p>Admin membuka <code>/premium</code> untuk mengaktifkan uji coba gratis selama 3 hari atau membeli Premium dengan pembayaran QRIS melalui Fansku.</p></article>
+      <article class="how-step reveal delay-16"><div class="num">3</div><h3>Tentukan channel</h3><p>Admin menjalankan <code>/channel</code> pada channel tujuan. Setelah channel ditetapkan, anggota dapat menggunakan <code>/player</code> dan perintah lainnya.</p></article>
     </div>
     <div class="jalur reveal"><div><b>Untuk pemain pribadi: Pantauan.</b><p>Beli slot Pantauan melalui <code>/premium</code>, tambahkan pemain dengan <code>/pantau</code>, kemudian terima notifikasi DM ketika pemain tersebut online atau offline.</p></div><Button href="#harga" variant="secondary">Lihat Harga Pantauan</Button></div>
   </div></section>
@@ -57,7 +57,7 @@ const [pantauan2, pantauan5] = prices.pantauan;
           <li>Perpanjangan menambah masa aktif dari tanggal berakhir saat ini, sisa masa tidak hilang</li>
         </ul>
       </PriceCard>
-      <PriceCard tag="Pantauan" title="Untuk kamu sendiri" body="Terima notifikasi DM ketika pemain yang kamu pantau online atau offline." altTag delay={0.08}>
+      <PriceCard tag="Pantauan" title="Untuk kamu sendiri" body="Terima notifikasi DM ketika pemain yang kamu pantau online atau offline." altTag delayClass="delay-08">
         <div class="price-row"><span class="price">{pantauan2.label}</span><span class="per">/ {pantauan2.slots} slot · {pantauan2.days} hari</span></div>
         <p class="alt-price">atau {pantauan5.label} / {pantauan5.slots} slot · {pantauan5.days} hari</p>
         <ul class="feat">

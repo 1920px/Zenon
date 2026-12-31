@@ -12,7 +12,7 @@ const players = [
     <span class="lbl">Contoh tampilan</span>
     <button class="pause-btn" id="pauseBtn" type="button" aria-label="Jeda demo animasi">
       <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
-      <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M7 4.5v15l13-7.5z"/></svg>
+      <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="is-hidden"><path d="M7 4.5v15l13-7.5z"/></svg>
     </button>
   </div>
   <div class="demo-steps" aria-hidden="true">
@@ -76,7 +76,7 @@ const players = [
   function at(ms: number, fn: () => void) { timers.push(setTimeout(fn, ms)); }
   function reset() {
     if (typed) typed.textContent = '';
-    if (ph) ph.style.display = '';
+    ph?.classList.remove('is-hidden');
     userMsg?.classList.remove('show');
     typing?.classList.remove('show');
     result?.classList.remove('show');
@@ -85,7 +85,7 @@ const players = [
   }
   function finalState() {
     reset();
-    if (ph) ph.style.display = 'none';
+    ph?.classList.add('is-hidden');
     if (typed) typed.textContent = CMD;
     userMsg?.classList.add('show');
     result?.classList.add('show');
@@ -96,12 +96,12 @@ const players = [
     clearAll();
     reset();
     CMD.split('').forEach((ch, i) => at(500 + i * 110, () => {
-      if (ph) ph.style.display = 'none';
+      ph?.classList.add('is-hidden');
       if (typed) typed.textContent += ch;
     }));
     at(1700, () => {
       if (typed) typed.textContent = '';
-      if (ph) ph.style.display = '';
+      ph?.classList.remove('is-hidden');
       userMsg?.classList.add('show');
     });
     at(2150, () => typing?.classList.add('show'));
@@ -112,7 +112,7 @@ const players = [
 
   if (reduced) {
     finalState();
-    if (btn) btn.style.display = 'none';
+    btn?.classList.add('is-hidden');
   } else if (demo) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
@@ -123,8 +123,8 @@ const players = [
     io.observe(demo);
     btn?.addEventListener('click', () => {
       paused = !paused;
-      if (pauseIcon) pauseIcon.style.display = paused ? 'none' : '';
-      if (playIcon) playIcon.style.display = paused ? '' : 'none';
+      pauseIcon?.classList.toggle('is-hidden', paused);
+      playIcon?.classList.toggle('is-hidden', !paused);
       btn.setAttribute('aria-label', paused ? 'Putar demo animasi' : 'Jeda demo animasi');
       if (paused) clearAll();
       else play();

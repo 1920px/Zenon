@@ -23,3 +23,17 @@ sesuai `engines` Astro.
 - **Bagian pertanyaan yang sering diajukan menggunakan `<details>` native**, demikian pula menu seluler, agar tidak perlu
   JavaScript untuk interaksi dasar. Sumber:
   https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details
+
+- **Header keamanan lewat `public/_headers`.** Cloudflare Pages membaca file
+  `_headers` di root output untuk memasang header respons per pola path.
+  CSP di file itu hanya mengizinkan aset sendiri, hash script inline kecil
+  penanda JavaScript aktif, dan Cloudflare Web Analytics bila token diisi.
+  Sumber: https://developers.cloudflare.com/pages/configuration/headers/
+- **Script hasil bundel tidak di-inline.** `assetsInlineLimit: 0` membuat
+  Vite mengeluarkan script demo dan animasi scroll sebagai file `/_astro/*.js`
+  sendiri, sehingga CSP cukup `script-src 'self'` plus hash di atas tanpa
+  `unsafe-inline`. Sumber: https://vite.dev/config/build-options.html#build-assetsinlinelimit
+- **Halaman 404 statis.** `src/pages/404.astro` menghasilkan `404.html` di
+  root output; Cloudflare Pages menyajikannya dengan status 404 untuk URL
+  yang tidak dikenal. Sumber:
+  https://developers.cloudflare.com/pages/configuration/serving-pages/

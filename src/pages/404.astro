@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import InviteButton from '../components/InviteButton.astro';
+---
+<Base title="Halaman Tidak Ditemukan — Zenon-5M" description="Halaman yang kamu cari tidak ditemukan di situs Zenon-5M." path="/404" noindex>
+  <section class="notfound">
+    <div class="wrap">
+      <p class="code">404</p>
+      <h1>Halaman tidak ditemukan</h1>
+      <p>Alamat yang kamu buka tidak ada di situs ini. Kembali ke beranda untuk melihat fitur dan harga Zenon-5M, atau langsung tambahkan botnya ke server Discord kamu.</p>
+      <div class="cta">
+        <Button href="/">Kembali ke Beranda</Button>
+        <InviteButton variant="secondary" />
+      </div>
+    </div>
+  </section>
+</Base>
