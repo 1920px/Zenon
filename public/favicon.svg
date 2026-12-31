@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#38bdf8" stroke="#000" stroke-width="5"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="34" font-weight="800" text-anchor="middle" fill="#03263b">Z</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#051220"/>
+  <!-- Main icon: radar + player, centered on 32,32 -->
+  <path d="M32 32 L48 20 A20 20 0 0 1 51.3 26.8 Z" fill="#38bdf8" fill-opacity="0.32"/>
+  <circle cx="32" cy="32" r="20" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+  <circle cx="32" cy="32" r="12" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-opacity="0.5"/>
+  <line x1="32" y1="32" x2="48" y2="20" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="32" cy="28" r="6.5" fill="#7dd3fc" stroke="#051220" stroke-width="2"/>
+  <path d="M21 48c0-6.6 4.9-11 11-11s11 4.4 11 11z" fill="#0ea5e9"/>
+  <circle cx="47" cy="21" r="4" fill="#34d399" stroke="#051220" stroke-width="2"/>
+  <!-- FiveM emblem: path from Simple Icons (fivem, CC0-1.0), no background chip;
+       a thin dark halo follows the emblem shape so it stays readable on the dark base -->
+  <g transform="translate(43 43) scale(0.72)">
+    <path fill="#051220" stroke="#051220" stroke-width="2.6" stroke-linejoin="round" d="M22.4 24h-5.225c-.117 0-.455-1.127-1.026-3.375-1.982-6.909-3.124-10.946-3.417-12.12l3.37-3.325h.099c.454 1.42 2.554 7.676 6.299 18.768ZM12.342 7.084h-.048a3.382 3.385 0 0 1-.098-.492v-.098a102.619 102.715 0 0 1 3.272-3.275c.13.196.196.356.196.491v.05a140.694 140.826 0 0 1-3.322 3.324ZM5.994 10.9h-.05c.67-2.12 1.076-3.209 1.223-3.275L14.492.343c.08 0 .258.524.533 1.562zm1.37-4.014h-.05C8.813 2.342 9.612.048 9.71 0h4.495v.05a664.971 664.971 0 0 1-6.841 6.839Zm-2.69 7.874h-.05c.166-.798.554-1.418 1.174-1.855a312.918 313.213 0 0 1 5.71-5.717h.05c-.117.672-.375 1.175-.781 1.52zM1.598 24l-.098-.05c1.399-4.172 2.148-6.322 2.248-6.45l6.74-6.694v.05C10.232 11.88 8.974 16.263 6.73 24Z"/>
+    <path fill="#f97316" d="M22.4 24h-5.225c-.117 0-.455-1.127-1.026-3.375-1.982-6.909-3.124-10.946-3.417-12.12l3.37-3.325h.099c.454 1.42 2.554 7.676 6.299 18.768ZM12.342 7.084h-.048a3.382 3.385 0 0 1-.098-.492v-.098a102.619 102.715 0 0 1 3.272-3.275c.13.196.196.356.196.491v.05a140.694 140.826 0 0 1-3.322 3.324ZM5.994 10.9h-.05c.67-2.12 1.076-3.209 1.223-3.275L14.492.343c.08 0 .258.524.533 1.562zm1.37-4.014h-.05C8.813 2.342 9.612.048 9.71 0h4.495v.05a664.971 664.971 0 0 1-6.841 6.839Zm-2.69 7.874h-.05c.166-.798.554-1.418 1.174-1.855a312.918 313.213 0 0 1 5.71-5.717h.05c-.117.672-.375 1.175-.781 1.52zM1.598 24l-.098-.05c1.399-4.172 2.148-6.322 2.248-6.45l6.74-6.694v.05C10.232 11.88 8.974 16.263 6.73 24Z"/>
+  </g>
+</svg>

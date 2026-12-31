@@ -1,12 +1,13 @@
 ---
 import { EsterLizebeth } from '../data/site';
+import Logo from './Logo.astro';
 import { currentSiteEnv } from '../lib/env';
 const env = currentSiteEnv();
 ---
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="logo" href="/"><span class="mark" aria-hidden="true"><span class="glyph">Z</span></span>Zenon-5M</a>
+      <Logo />
       <p>Bot Discord untuk memantau pemain server FiveM Indonesia. Premium untuk server Discord kamu, Pantauan untuk kamu sendiri.</p>
       <p class="copyright">© {EsterLizebeth.releaseYear} {EsterLizebeth.siteName}. Seluruh hak cipta dilindungi.</p>
     </div>

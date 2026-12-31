@@ -1,11 +1,12 @@
 ---
 import InviteButton from './InviteButton.astro';
+import Logo from './Logo.astro';
 const links = [['Fitur','/#fitur'],['Harga','/#harga'],['Perintah','/#perintah'],['Tanya Jawab','/#faq']] as const;
 ---
 <header>
   <div class="wrap">
     <nav aria-label="Navigasi utama">
-      <a class="logo" href="/"><span class="mark" aria-hidden="true"><span class="glyph">Z</span></span>Zenon-5M</a>
+      <Logo />
       <div class="menu">{links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
       <details class="mobile-menu">
         <summary aria-label="Buka menu">Menu</summary>
