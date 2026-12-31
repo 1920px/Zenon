@@ -5,7 +5,7 @@ export const EsterLizebeth = {
   siteUrl: 'https://zenon.my.id',
 } as const;
 
-export const DISCORD_PERMISSIONS = '68608';
+export const DISCORD_PERMISSIONS = '117760';
 
 export const prices = {
   premium: [

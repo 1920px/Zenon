@@ -11,7 +11,11 @@ describe('env', () => {
     expect(() => requireSiteEnv({}, true)).toThrow(/PUBLIC_DISCORD_CLIENT_ID/);
   });
   it('invite URL satu sumber dengan permissions terkunci', () => {
-    expect(inviteUrl('123')).toContain('client_id=123');
-    expect(inviteUrl('123')).toContain('permissions=68608');
+    const url = new URL(inviteUrl('123'));
+    expect(url.searchParams.get('client_id')).toBe('123');
+    expect(url.searchParams.get('permissions')).toBe('117760');
+    const permissions = Number(url.searchParams.get('permissions'));
+    expect(permissions & 0x8).toBe(0); // tanpa Administrator
+    expect(permissions & 0x20).toBe(0); // tanpa Manage Guild
   });
 });

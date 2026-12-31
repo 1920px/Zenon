@@ -48,7 +48,7 @@ agar tombol penambahan bot tidak berhenti berfungsi tanpa keterangan.
 Nama baru diutamakan. Jangan commit `.env` asli; repo ini publik dan
 `.gitignore` menutup `.env*` kecuali `.env.example`.
 
-Izin penambahan bot Discord saat ini `68608`, satu konstanta di `src/data/site.ts`.
+Izin penambahan bot Discord saat ini `117760`, satu konstanta di `src/data/site.ts`.
 
 ## Deploy Cloudflare Pages
 
