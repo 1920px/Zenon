@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 const players = [
   ['Pemain 1', 'Slot 12'],
   ['Pemain 2', 'Slot 47'],
@@ -8,35 +9,35 @@ const players = [
 ---
 <div class="demo" id="demo" role="img" aria-label="Demo animasi: pengguna menjalankan perintah /player di Discord, Zenon-5M membalas daftar pemain online, lalu notifikasi DM Pantauan masuk saat pemain pantauan online. Nama generik, contoh tampilan.">
   <div class="demo-bar">
-    <span class="hash" aria-hidden="true">#</span><b>cek-pemain</b>
+    <span class="hash" aria-hidden="true"><Icon name="hash" /></span><b>cek-pemain</b>
     <span class="lbl">Contoh tampilan</span>
     <button class="pause-btn" id="pauseBtn" type="button" aria-label="Jeda demo animasi">
       <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
-      <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="is-hidden"><path d="M7 4.5v15l13-7.5z"/></svg>
+      <svg id="playIcon" viewBox="0.75 0 24 24" fill="currentColor" aria-hidden="true" class="is-hidden"><path d="M7 4.5v15l13-7.5z"/></svg>
     </button>
   </div>
   <div class="demo-steps" aria-hidden="true">
-    <span class="demo-step" data-step="1"><i>1</i>Ketik /player</span>
-    <span class="demo-step" data-step="2"><i>2</i>Lihat pemain online</span>
-    <span class="demo-step" data-step="3"><i>3</i>Notifikasi DM Pantauan</span>
+    <span class="demo-step" data-step="1"><i><span class="glyph">1</span></i>Ketik /player</span>
+    <span class="demo-step" data-step="2"><i><span class="glyph">2</span></i>Lihat pemain online</span>
+    <span class="demo-step" data-step="3"><i><span class="glyph">3</span></i>Notifikasi DM Pantauan</span>
   </div>
   <div class="stage">
     <div class="msg context">
-      <div class="ava member" aria-hidden="true">U1</div>
+      <div class="ava member" aria-hidden="true"><span class="glyph">U1</span></div>
       <div><span class="who">User 1</span><span class="when">hari ini</span><br /><span class="context-text">Ada yang lagi online di server?</span></div>
     </div>
     <div class="msg context">
-      <div class="ava member2" aria-hidden="true">U2</div>
+      <div class="ava member2" aria-hidden="true"><span class="glyph">U2</span></div>
       <div><span class="who">User 2</span><span class="when">hari ini</span><br /><span class="context-text">Cek pakai Zenon aja, bentar.</span></div>
     </div>
     <div class="msg" id="userMsg">
-      <div class="ava user" aria-hidden="true">K</div>
+      <div class="ava user" aria-hidden="true"><span class="glyph">K</span></div>
       <div><span class="who">Kamu</span><span class="when">hari ini</span><br /><span class="cmdtext">/player</span></div>
     </div>
     <div class="result-slot">
     <div class="slot-empty" aria-hidden="true"><span class="slot-status"><i></i>Menunggu perintah <code>/player</code></span><span>Hasil daftar pemain akan tampil di slot ini.</span></div>
     <div class="typing" id="typing">
-      <div class="ava bot" aria-hidden="true">Z</div>
+      <div class="ava bot" aria-hidden="true"><span class="glyph">Z</span></div>
       <span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span>
       <span>Zenon-5M sedang mengetik…</span>
     </div>
@@ -51,17 +52,17 @@ const players = [
     <div class="dm-slot">
     <div class="slot-empty dm-empty" aria-hidden="true"><span class="slot-status"><i></i>Pantauan siap</span><span>Notifikasi DM akan tampil di slot ini saat pemain pantauan online.</span></div>
     <div class="dm" id="dm">
-      <div class="ava" aria-hidden="true">Z</div>
+      <div class="ava" aria-hidden="true"><span class="glyph">Z</span></div>
       <div><b>Zenon-5M · Pantauan</b><p><b>Pemain 1</b> baru saja online di Server Contoh RP.</p></div>
     </div>
     </div>
   </div>
   <div class="inputbar" aria-hidden="true">
-    <span class="plus">+</span>
+    <span class="plus"><Icon name="plus" /></span>
     <span class="placeholder" id="placeholder">Kirim pesan ke #cek-pemain</span>
     <span class="typed" id="typed"></span>
     <span class="cursor"></span>
-    <span class="send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg></span>
+    <span class="send"><svg viewBox="-0.6 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg></span>
   </div>
   <p class="demo-cap">Cara kerjanya: ketik <code>/player</code> di Discord, Zenon-5M membalas daftar pemain yang sedang online, dan Pantauan mengirim notifikasi DM saat pemain pantauanmu online. Nama generik, contoh tampilan.</p>
 </div>

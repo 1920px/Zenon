@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import { EsterLizebeth } from '../data/site';
 interface Props { title: string; description: string; path: string }
 const { title, description, path } = Astro.props;
 ---
 <Base title={`${title} — Zenon-5M`} description={description} path={path}>
   <section class="legal-wrap"><div class="legal">
-    <p><a class="back" href="/">← Kembali ke beranda</a></p>
+    <p><a class="back" href="/"><Icon name="arrow-left" />Kembali ke beranda</a></p>
     <h1>{title}</h1>
     <p class="updated">Terakhir diperbarui: {EsterLizebeth.legalUpdated}</p>
     <slot />

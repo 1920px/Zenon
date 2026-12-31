@@ -1,8 +1,9 @@
 ---
+import Icon from './Icon.astro';
 interface Props { q: string; a: string }
 const { q, a } = Astro.props;
 ---
 <details class="faq-item">
-  <summary>{q}</summary>
+  <summary><span>{q}</span><span class="faq-icon" aria-hidden="true"><Icon name="plus" /></span></summary>
   <p>{a}</p>
 </details>

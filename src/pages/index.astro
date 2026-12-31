@@ -8,6 +8,7 @@ import Card from '../components/Card.astro';
 import PriceCard from '../components/PriceCard.astro';
 import CommandRow from '../components/CommandRow.astro';
 import FaqItem from '../components/FaqItem.astro';
+import Icon from '../components/Icon.astro';
 import { commands, faqs, features, prices } from '../data/site';
 const [premium30, premium90] = prices.premium;
 const [pantauan2, pantauan5] = prices.pantauan;
@@ -37,9 +38,9 @@ const [pantauan2, pantauan5] = prices.pantauan;
   <section class="block alt"><div class="wrap">
     <SectionHeader title="Invite, /premium, /channel — selesai di Discord." body="Dari invite sampai anggota bisa cek pemain, semuanya tetap di Discord." />
     <div class="grid3">
-      <article class="how-step reveal"><div class="num">1</div><h3>Invite Zenon-5M</h3><p>Tambahkan Zenon-5M ke server Discord kamu lewat tombol Invite di halaman ini.</p></article>
-      <article class="how-step reveal delay-08"><div class="num">2</div><h3>Aktifkan uji coba atau berlangganan</h3><p>Admin membuka <code>/premium</code> untuk mengaktifkan uji coba gratis selama 3 hari atau membeli Premium dengan pembayaran QRIS melalui Fansku.</p></article>
-      <article class="how-step reveal delay-16"><div class="num">3</div><h3>Tentukan channel</h3><p>Admin menjalankan <code>/channel</code> pada channel tujuan. Setelah channel ditetapkan, anggota dapat menggunakan <code>/player</code> dan perintah lainnya.</p></article>
+      <article class="how-step reveal"><div class="num"><span class="glyph">1</span></div><h3>Invite Zenon-5M</h3><p>Tambahkan Zenon-5M ke server Discord kamu lewat tombol Invite di halaman ini.</p></article>
+      <article class="how-step reveal delay-08"><div class="num"><span class="glyph">2</span></div><h3>Aktifkan uji coba atau berlangganan</h3><p>Admin membuka <code>/premium</code> untuk mengaktifkan uji coba gratis selama 3 hari atau membeli Premium dengan pembayaran QRIS melalui Fansku.</p></article>
+      <article class="how-step reveal delay-16"><div class="num"><span class="glyph">3</span></div><h3>Tentukan channel</h3><p>Admin menjalankan <code>/channel</code> pada channel tujuan. Setelah channel ditetapkan, anggota dapat menggunakan <code>/player</code> dan perintah lainnya.</p></article>
     </div>
     <div class="jalur reveal"><div><b>Untuk pemain pribadi: Pantauan.</b><p>Beli slot Pantauan melalui <code>/premium</code>, tambahkan pemain dengan <code>/pantau</code>, kemudian terima notifikasi DM ketika pemain tersebut online atau offline.</p></div><Button href="#harga" variant="secondary">Lihat Harga Pantauan</Button></div>
   </div></section>
@@ -51,26 +52,26 @@ const [pantauan2, pantauan5] = prices.pantauan;
         <div class="price-row"><span class="price">{premium30.label}</span><span class="per">/ {premium30.days} hari</span></div>
         <p class="alt-price">atau {premium90.label} / {premium90.days} hari <span class="save">{premium90.saveLabel}</span></p>
         <ul class="feat">
-          <li><code>/player</code> — lihat pemain yang online</li>
-          <li><code>/cari</code> dan <code>/cari-id</code> — temukan pemain berdasarkan nama atau Slot ID</li>
-          <li>Berlaku untuk satu server Discord pada channel yang sudah diatur</li>
-          <li>Perpanjangan menambah masa aktif dari tanggal berakhir saat ini, sisa masa tidak hilang</li>
+          <li><span class="check" aria-hidden="true"><Icon name="check" /></span><code>/player</code> — lihat pemain yang online</li>
+          <li><span class="check" aria-hidden="true"><Icon name="check" /></span><code>/cari</code> dan <code>/cari-id</code> — temukan pemain berdasarkan nama atau Slot ID</li>
+          <li><span class="check" aria-hidden="true"><Icon name="check" /></span>Berlaku untuk satu server Discord pada channel yang sudah diatur</li>
+          <li><span class="check" aria-hidden="true"><Icon name="check" /></span>Perpanjangan menambah masa aktif dari tanggal berakhir saat ini, sisa masa tidak hilang</li>
         </ul>
       </PriceCard>
       <PriceCard tag="Pantauan" title="Untuk kamu sendiri" body="Terima notifikasi DM ketika pemain yang kamu pantau online atau offline." altTag delayClass="delay-08" note="Beli lewat /premium di server Discord mana pun yang sudah ada Zenon-5M; Pantauan melekat ke akun kamu. Untuk menambahkan pemain dengan /pantau, gunakan channel Zenon-5M di server Discord ber-Premium aktif. Kalau Zenon-5M belum ada, invite ke server yang kamu kelola atau minta admin server meng-invite-nya.">
         <div class="price-row"><span class="price">{pantauan2.label}</span><span class="per">/ {pantauan2.slots} slot · {pantauan2.days} hari</span></div>
         <p class="alt-price">atau {pantauan5.label} / {pantauan5.slots} slot · {pantauan5.days} hari</p>
         <ul class="feat">
-          <li>1 slot = 1 pemain yang kamu pantau</li>
-          <li><code>/pantau</code> — pantau pemain pada berbagai server yang didukung</li>
-          <li>Notifikasi DM saat pemain online dan offline</li>
-          <li>Layanan terpisah untuk setiap pengguna, bukan untuk server Discord</li>
-          <li>Perpanjangan menambah masa aktif dari tanggal berakhir saat ini, sisa masa tidak hilang</li>
+          <li><span class="check" aria-hidden="true"><Icon name="check" /></span>1 slot = 1 pemain yang kamu pantau</li>
+          <li><span class="check" aria-hidden="true"><Icon name="check" /></span><code>/pantau</code> — pantau pemain pada berbagai server yang didukung</li>
+          <li><span class="check" aria-hidden="true"><Icon name="check" /></span>Notifikasi DM saat pemain online dan offline</li>
+          <li><span class="check" aria-hidden="true"><Icon name="check" /></span>Layanan terpisah untuk setiap pengguna, bukan untuk server Discord</li>
+          <li><span class="check" aria-hidden="true"><Icon name="check" /></span>Perpanjangan menambah masa aktif dari tanggal berakhir saat ini, sisa masa tidak hilang</li>
         </ul>
       </PriceCard>
     </div>
     <div class="trial reveal"><div><b>Mulai dengan uji coba gratis selama 3 hari.</b><p>Uji coba Premium tersedia satu kali untuk server Discord yang belum pernah menggunakan Premium, mencakup seluruh fitur Premium kecuali Pantauan, tanpa penagihan otomatis.</p></div><InviteButton variant="secondary">Invite, lalu Coba Gratis 3 Hari</InviteButton></div>
-    <div class="pay-flow reveal" aria-label="Alur pembayaran"><code>/premium</code><span class="arrow" aria-hidden="true">→</span><span>Pilih paket</span><span class="arrow" aria-hidden="true">→</span><span>Bayar QRIS</span><span class="arrow" aria-hidden="true">→</span><span>Layanan aktif</span></div>
+    <div class="pay-flow reveal" aria-label="Alur pembayaran"><code>/premium</code><span class="arrow" aria-hidden="true"><Icon name="arrow-right" /></span><span>Pilih paket</span><span class="arrow" aria-hidden="true"><Icon name="arrow-right" /></span><span>Bayar QRIS</span><span class="arrow" aria-hidden="true"><Icon name="arrow-right" /></span><span>Layanan aktif</span></div>
     <p class="pay-note">Pembayaran QRIS melalui Fansku dilakukan di Discord melalui <b>/premium</b>. Jumlah yang harus dibayar ditampilkan secara tepat pada kode QR sebelum pembayaran, dan biaya pembayaran ditanggung pembeli. Apabila masa aktif berakhir, fitur akan terkunci kembali hingga layanan diperpanjang.</p>
   </div></section>
 
