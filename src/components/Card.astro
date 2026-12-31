@@ -1,6 +1,6 @@
 ---
-import Icon from './Icon.astro';
-interface Props { icon: 'users' | 'search' | 'hash' | 'bell' | 'server' | 'clock'; title: string; body: string; delayStep?: number }
+import Icon, { type IconName } from './Icon.astro';
+interface Props { icon: Extract<IconName, 'users' | 'search' | 'hash' | 'bell' | 'server' | 'clock'>; title: string; body: string; delayStep?: number }
 const { icon, title, body, delayStep = 0 } = Astro.props;
 ---
 <article class:list={['feat-card', 'reveal', delayStep > 0 && `delay-${delayStep}`]}>

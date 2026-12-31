@@ -26,10 +26,20 @@ describe('demo command', () => {
   });
 
   it('nav pekat, CTA uji coba jelas, dan Pantauan faktual', () => {
-    expect(css).toContain('background:rgba(5,13,24,.97)');
+    expect(css).toContain('header{position:sticky;top:0;z-index:50;background:var(--bg);');
     expect(index).toContain('Invite, lalu Coba Gratis 3 Hari');
     expect(index).toContain('server Discord mana pun yang sudah ada Zenon-5M');
     expect(index).toContain('server Discord ber-Premium aktif');
     expect(footer).toContain('Seluruh hak cipta dilindungi');
+    expect(footer).toContain('data-current-year');
+  });
+
+  it('indikator langkah bisa diklik lompat fase dan aksesibel', () => {
+    for (const n of [1, 2, 3]) {
+      expect(demo).toContain(`<button class="demo-step" type="button" data-step="${n}" aria-pressed=`);
+    }
+    expect(demo).toContain("el.addEventListener('click', () => jump(Number(el.dataset.step)))");
+    expect(demo).toContain("el.setAttribute('aria-pressed', String(active))");
+    expect(demo).not.toContain('role="img"');
   });
 });

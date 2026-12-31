@@ -39,8 +39,8 @@ const [pantauan2, pantauan5] = prices.pantauan;
     <SectionHeader title="Invite, /premium, /channel — selesai di Discord." body="Dari invite sampai anggota bisa cek pemain, semuanya tetap di Discord." />
     <div class="grid3">
       <article class="how-step reveal"><div class="num"><span class="glyph">1</span></div><h3>Invite Zenon-5M</h3><p>Tambahkan Zenon-5M ke server Discord kamu lewat tombol Invite di halaman ini.</p></article>
-      <article class="how-step reveal delay-08"><div class="num"><span class="glyph">2</span></div><h3>Aktifkan uji coba atau berlangganan</h3><p>Admin membuka <code>/premium</code> untuk mengaktifkan uji coba gratis selama 3 hari atau membeli Premium dengan pembayaran QRIS melalui Fansku.</p></article>
-      <article class="how-step reveal delay-16"><div class="num"><span class="glyph">3</span></div><h3>Tentukan channel</h3><p>Admin menjalankan <code>/channel</code> pada channel tujuan. Setelah channel ditetapkan, anggota dapat menggunakan <code>/player</code> dan perintah lainnya.</p></article>
+      <article class="how-step reveal delay-1"><div class="num"><span class="glyph">2</span></div><h3>Aktifkan uji coba atau berlangganan</h3><p>Admin membuka <code>/premium</code> untuk mengaktifkan uji coba gratis selama 3 hari atau membeli Premium dengan pembayaran QRIS melalui Fansku.</p></article>
+      <article class="how-step reveal delay-2"><div class="num"><span class="glyph">3</span></div><h3>Tentukan channel</h3><p>Admin menjalankan <code>/channel</code> pada channel tujuan. Setelah channel ditetapkan, anggota dapat menggunakan <code>/player</code> dan perintah lainnya.</p></article>
     </div>
     <div class="jalur reveal"><div><b>Untuk pemain pribadi: Pantauan.</b><p>Beli slot Pantauan melalui <code>/premium</code>, tambahkan pemain dengan <code>/pantau</code>, kemudian terima notifikasi DM ketika pemain tersebut online atau offline.</p></div><Button href="#harga" variant="secondary">Lihat Harga Pantauan</Button></div>
   </div></section>
@@ -58,7 +58,7 @@ const [pantauan2, pantauan5] = prices.pantauan;
           <li><span class="check" aria-hidden="true"><Icon name="check" /></span>Perpanjangan menambah masa aktif dari tanggal berakhir saat ini, sisa masa tidak hilang</li>
         </ul>
       </PriceCard>
-      <PriceCard tag="Pantauan" title="Untuk kamu sendiri" body="Terima notifikasi DM ketika pemain yang kamu pantau online atau offline." altTag delayClass="delay-08" note="Beli lewat /premium di server Discord mana pun yang sudah ada Zenon-5M; Pantauan melekat ke akun kamu. Untuk menambahkan pemain dengan /pantau, gunakan channel Zenon-5M di server Discord ber-Premium aktif. Kalau Zenon-5M belum ada, invite ke server yang kamu kelola atau minta admin server meng-invite-nya.">
+      <PriceCard tag="Pantauan" title="Untuk kamu sendiri" body="Terima notifikasi DM ketika pemain yang kamu pantau online atau offline." altTag delayStep={1} note="Beli lewat /premium di server Discord mana pun yang sudah ada Zenon-5M; Pantauan melekat ke akun kamu. Untuk menambahkan pemain dengan /pantau, gunakan channel Zenon-5M di server Discord ber-Premium aktif. Kalau Zenon-5M belum ada, invite ke server yang kamu kelola atau minta admin server meng-invite-nya.">
         <div class="price-row"><span class="price">{pantauan2.label}</span><span class="per">/ {pantauan2.slots} slot · {pantauan2.days} hari</span></div>
         <p class="alt-price">atau {pantauan5.label} / {pantauan5.slots} slot · {pantauan5.days} hari</p>
         <ul class="feat">

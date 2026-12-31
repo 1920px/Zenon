@@ -1,5 +1,6 @@
 
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { EsterLizebeth, commands, faqs, features, prices } from '../src/data/site';
 
 describe('fakta produk', () => {
@@ -28,5 +29,14 @@ describe('fakta produk', () => {
   });
   it('ikon fitur memakai nama ikon SVG, bukan simbol', () => {
     expect(features.map((f) => f.icon)).toEqual(['users', 'search', 'hash', 'bell', 'server', 'clock']);
+  });
+
+  it('privasi menyebut masa simpan dan penghapusan tanpa angka karangan', () => {
+    const privacy = readFileSync(new URL('../src/pages/privacy.astro', import.meta.url), 'utf8');
+    expect(privacy).toContain('Masa Simpan dan Penghapusan Data');
+    expect(privacy).toContain('selama layanan kamu aktif');
+    expect(privacy).toContain('meminta penghapusan data');
+    expect(privacy).toContain('server support');
+    expect(privacy).not.toMatch(/refund/i);
   });
 });

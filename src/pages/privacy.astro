@@ -4,7 +4,7 @@ import LegalHeading from '../components/LegalHeading.astro';
 import { currentSiteEnv } from '../lib/env';
 const env = currentSiteEnv();
 ---
-<Legal title="Kebijakan Privasi" description="Data yang diproses Zenon-5M, pembayaran melalui Fansku, dan statistik pengunjung situs web." path="/privacy">
+<Legal title="Kebijakan Privasi" description="Data yang diproses Zenon-5M, pembayaran melalui Fansku, dan statistik pengunjung situs web." path="/privacy" updated="1 Januari 2027">
   <LegalHeading title="Data yang Diproses Bot" />
   <p>Zenon-5M memproses data yang diperlukan agar bot dapat bekerja, yaitu ID server Discord (guild), ID channel yang sudah diatur, dan ID pengguna Discord yang menggunakan perintah atau membeli layanan.</p>
   <p>Data Pantauan meliputi pemain yang kamu pantau beserta status terakhirnya, yaitu online atau offline, agar notifikasi DM dapat dikirim.</p>
@@ -16,6 +16,8 @@ const env = currentSiteEnv();
   <p>Pembayaran QRIS diproses melalui Fansku. Zenon-5M menerima status pembayaran dari Fansku untuk mengaktifkan layanan kamu. Rincian pembayaran kamu tunduk pada kebijakan Fansku dan penyedia pembayaran yang kamu gunakan.</p>
   <LegalHeading title="Statistik Pengunjung Situs Web" />
   <p>Situs web ini menggunakan Cloudflare Web Analytics, yaitu layanan statistik pengunjung dari Cloudflare, untuk mengetahui jumlah kunjungan halaman secara umum.</p>
+  <LegalHeading title="Masa Simpan dan Penghapusan Data" />
+  <p>Data disimpan selama layanan kamu aktif dan selama masih diperlukan untuk menjalankan layanan tersebut. Apabila kamu ingin meminta penghapusan data kamu, ajukan permintaan melalui server support kami di Discord.</p>
   <LegalHeading title="Kontak" />
   <p>Pertanyaan mengenai data kamu dapat diajukan melalui <a href={env.supportInvite} target="_blank" rel="noopener noreferrer"><b>server support kami di Discord</b></a>.</p>
 </Legal>

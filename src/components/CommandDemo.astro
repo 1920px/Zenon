@@ -7,7 +7,7 @@ const players = [
   ['Pemain 4', 'Slot 105'],
 ] as const;
 ---
-<div class="demo" id="demo" role="img" aria-label="Demo animasi: pengguna menjalankan perintah /player di Discord, Zenon-5M membalas daftar pemain online, lalu notifikasi DM Pantauan masuk saat pemain pantauan online. Nama generik, contoh tampilan.">
+<div class="demo" id="demo" role="group" aria-label="Demo animasi: pengguna menjalankan perintah /player di Discord, Zenon-5M membalas daftar pemain online, lalu notifikasi DM Pantauan masuk saat pemain pantauan online. Nama generik, contoh tampilan.">
   <div class="demo-bar">
     <span class="hash" aria-hidden="true"><Icon name="hash" /></span><b>cek-pemain</b>
     <span class="lbl">Contoh tampilan</span>
@@ -16,10 +16,10 @@ const players = [
       <svg id="playIcon" viewBox="0.75 0 24 24" fill="currentColor" aria-hidden="true" class="is-hidden"><path d="M7 4.5v15l13-7.5z"/></svg>
     </button>
   </div>
-  <div class="demo-steps" aria-hidden="true">
-    <span class="demo-step" data-step="1"><i><span class="glyph">1</span></i>Ketik /player</span>
-    <span class="demo-step" data-step="2"><i><span class="glyph">2</span></i>Lihat pemain online</span>
-    <span class="demo-step" data-step="3"><i><span class="glyph">3</span></i>Notifikasi DM Pantauan</span>
+  <div class="demo-steps" role="group" aria-label="Langkah demo, pilih untuk melompat ke fase tersebut">
+    <button class="demo-step" type="button" data-step="1" aria-pressed="true"><i aria-hidden="true"><span class="glyph">1</span></i>Ketik /player</button>
+    <button class="demo-step" type="button" data-step="2" aria-pressed="false"><i aria-hidden="true"><span class="glyph">2</span></i>Lihat pemain online</button>
+    <button class="demo-step" type="button" data-step="3" aria-pressed="false"><i aria-hidden="true"><span class="glyph">3</span></i>Notifikasi DM Pantauan</button>
   </div>
   <div class="stage">
     <div class="msg context">
@@ -74,7 +74,7 @@ const players = [
   const typing = document.getElementById('typing');
   const result = document.getElementById('result');
   const dm = document.getElementById('dm');
-  const steps = document.querySelectorAll('.demo-step');
+  const steps = document.querySelectorAll<HTMLButtonElement>('.demo-step');
   const btn = document.getElementById('pauseBtn');
   const pauseIcon = document.getElementById('pauseIcon');
   const playIcon = document.getElementById('playIcon');
@@ -85,48 +85,57 @@ const players = [
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function setStep(n: number) {
-    steps.forEach((el) => el.classList.toggle('on', Number((el as HTMLElement).dataset.step) === n));
+    steps.forEach((el) => {
+      const active = Number(el.dataset.step) === n;
+      el.classList.toggle('on', active);
+      el.setAttribute('aria-pressed', String(active));
+    });
   }
   function clearAll() { timers.forEach(clearTimeout); timers = []; }
   function at(ms: number, fn: () => void) { timers.push(setTimeout(fn, ms)); }
-  function reset() {
-    if (typed) typed.textContent = '';
-    ph?.classList.remove('is-hidden');
-    userMsg?.classList.remove('show');
-    typing?.classList.remove('show');
-    result?.classList.remove('show');
-    dm?.classList.remove('show');
-    setStep(1);
+  const show = (el: HTMLElement | null, on: boolean) => el?.classList.toggle('show', on);
+
+  function phase(n: number) {
+    if (typed) typed.textContent = n === 1 ? CMD : '';
+    ph?.classList.toggle('is-hidden', n === 1);
+    show(userMsg, n > 1);
+    show(typing, false);
+    show(result, n > 1);
+    show(dm, n > 2);
+    setStep(n);
   }
-  function finalState() {
-    reset();
-    ph?.classList.add('is-hidden');
-    if (typed) typed.textContent = CMD;
-    userMsg?.classList.add('show');
-    result?.classList.add('show');
-    dm?.classList.add('show');
-    setStep(3);
+  function schedule(n: number, base = 0) {
+    if (paused || reduced) return;
+    if (n === 1) {
+      at(base + 900, () => { if (typed) typed.textContent = ''; ph?.classList.remove('is-hidden'); show(userMsg, true); });
+      at(base + 1250, () => show(typing, true));
+      at(base + 3100, () => { show(typing, false); show(result, true); setStep(2); });
+      at(base + 5700, () => { show(dm, true); setStep(3); });
+      at(base + 9400, play);
+    } else if (n === 2) {
+      at(2600, () => { show(dm, true); setStep(3); });
+      at(6300, play);
+    } else {
+      at(3700, play);
+    }
   }
+  function jump(n: number) { clearAll(); phase(n); schedule(n); }
   function play() {
     clearAll();
-    reset();
+    phase(1);
+    if (typed) typed.textContent = '';
+    ph?.classList.remove('is-hidden');
     CMD.split('').forEach((ch, i) => at(500 + i * 110, () => {
       ph?.classList.add('is-hidden');
       if (typed) typed.textContent += ch;
     }));
-    at(1700, () => {
-      if (typed) typed.textContent = '';
-      ph?.classList.remove('is-hidden');
-      userMsg?.classList.add('show');
-    });
-    at(2050, () => typing?.classList.add('show'));
-    at(3900, () => { typing?.classList.remove('show'); result?.classList.add('show'); setStep(2); });
-    at(6500, () => { dm?.classList.add('show'); setStep(3); });
-    at(10200, () => { if (!paused) play(); });
+    schedule(1, 800);
   }
 
+  steps.forEach((el) => el.addEventListener('click', () => jump(Number(el.dataset.step))));
+
   if (reduced) {
-    finalState();
+    phase(3);
     btn?.classList.add('is-hidden');
   } else if (demo) {
     const io = new IntersectionObserver((entries) => {

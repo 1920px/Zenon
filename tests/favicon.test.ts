@@ -9,13 +9,14 @@ describe('favicon dan logo', () => {
     const favicon = read('../public/favicon.svg');
     expect(favicon).toContain('#f97316');
     expect(favicon).not.toContain('>Z</text>');
-    for (const file of ['favicon-16.png', 'favicon-32.png', 'apple-touch-icon.png']) {
+    for (const file of ['favicon.ico', 'favicon-16.png', 'favicon-32.png', 'apple-touch-icon.png']) {
       expect(exists(`../public/${file}`)).toBe(true);
     }
   });
 
   it('tautan icon lengkap di layout bersama', () => {
     const base = read('../src/layouts/Base.astro');
+    expect(base).toContain('href="/favicon.ico"');
     expect(base).toContain('href="/favicon.svg"');
     expect(base).toContain('href="/favicon-32.png" sizes="32x32"');
     expect(base).toContain('href="/favicon-16.png" sizes="16x16"');

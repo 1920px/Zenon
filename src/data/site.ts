@@ -3,8 +3,6 @@ export const EsterLizebeth = {
   author: 'EsterLizebeth',
   siteName: 'Zenon-5M',
   siteUrl: 'https://zenon.my.id',
-  legalUpdated: '31 Desember 2026',
-  releaseYear: '2026',
 } as const;
 
 export const DISCORD_PERMISSIONS = '68608';
@@ -33,14 +31,14 @@ export const commands = [
   { name: '/channel', desc: 'Tetapkan channel ini sebagai channel Zenon-5M. Khusus admin server Discord dengan Premium aktif.', access: 'Admin + Premium' },
 ] as const;
 
-export const features: readonly { icon: 'users' | 'search' | 'hash' | 'bell' | 'server' | 'clock'; title: string; body: string }[] = [
+export const features = [
   { icon: 'users', title: 'Daftar pemain per server', body: '/player menampilkan daftar pemain yang online di server FiveM, disajikan bertahap per halaman supaya daftar panjang tetap enak dibaca.' },
   { icon: 'search', title: 'Cari berdasarkan nama', body: '/cari menemukan pemain dari namanya, jadi kamu langsung tahu dia online atau tidak tanpa menggulir seluruh daftar.' },
   { icon: 'hash', title: 'Cari berdasarkan Slot ID', body: '/cari-id menemukan pemain berdasarkan Slot ID. Fitur ini berguna bagi admin yang sedang menangani laporan.' },
   { icon: 'bell', title: 'Notifikasi Pantauan lewat DM', body: 'Kamu akan menerima notifikasi DM saat pemain yang kamu pantau online atau offline. Pantauan adalah layanan terpisah untuk setiap pengguna.' },
   { icon: 'server', title: 'Server FiveM Indonesia', body: 'Zenon-5M memantau server FiveM Indonesia yang didukung. Tanyakan server kamu di server support sebelum berlangganan.' },
   { icon: 'clock', title: 'Pengingat masa aktif', body: 'Pengingat H-3 dan H-1 sebelum Premium atau Pantauan berakhir, plus status bot Online/Offline yang jelas.' },
-];
+] as const;
 
 export const faqs = [
   { q: 'Bagaimana uji coba gratis selama 3 hari bekerja?', a: 'Admin server Discord membuka /premium, kemudian mengaktifkan uji coba. Uji coba berlaku selama 3 hari dan hanya tersedia satu kali untuk server Discord yang belum pernah menggunakan Premium. Seluruh fitur Premium dapat digunakan, kecuali Pantauan. Tidak ada penagihan otomatis setelah masa uji coba berakhir.' },

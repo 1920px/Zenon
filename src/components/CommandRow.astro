@@ -1,5 +1,6 @@
 ---
-interface Props { name: string; desc: string; access: string }
+import type { commands } from '../data/site';
+interface Props { name: string; desc: string; access: (typeof commands)[number]['access'] }
 const { name, desc, access } = Astro.props;
 const accessClass = access === 'Premium' || access === 'Admin + Premium' ? 'premium' : access === 'Tanpa Premium' ? 'free' : '';
 ---

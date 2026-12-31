@@ -65,13 +65,13 @@ Izin penambahan bot Discord saat ini `68608`, satu konstanta di `src/data/site.t
   Footer, PriceCard, CommandRow, FaqItem, LegalHeading.
 - `src/layouts/` — layout dasar (meta/SEO/analytics) dan layout legal.
 - `src/pages/` — `/`, `/privacy`, `/terms`, dan halaman `404`.
-- `tests/` — test fakta harga/perintah dan env.
+- `tests/` — test fakta harga/perintah, env, demo, ikon, favicon, dan header keamanan.
 - `docs/panduan-kode.md` — pilihan teknis dan sumber dokumentasi resminya.
 - `scripts/check-osv.mjs` — audit CVE segar atas `package-lock.json` via OSV.
 
 ## Aset
 
-Favicon dan logo memakai mark radar+pemain yang sama. Emblem FiveM kecil di
+Favicon (SVG, PNG, `favicon.ico`, dan apple-touch) dan logo memakai mark radar+pemain yang sama. Emblem FiveM kecil di
 sudutnya memakai path ikon `fivem` dari Simple Icons (CC0-1.0); emblem itu
 sendiri merek dagang pemilik FiveM dan dipakai sebatas merujuk FiveM.
 

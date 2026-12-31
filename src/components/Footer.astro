@@ -3,13 +3,14 @@ import { EsterLizebeth } from '../data/site';
 import Logo from './Logo.astro';
 import { currentSiteEnv } from '../lib/env';
 const env = currentSiteEnv();
+const buildYear = new Date().getFullYear();
 ---
 <footer>
   <div class="wrap foot">
     <div>
       <Logo />
       <p>Bot Discord untuk memantau pemain server FiveM Indonesia. Premium untuk server Discord kamu, Pantauan untuk kamu sendiri.</p>
-      <p class="copyright">© {EsterLizebeth.releaseYear} {EsterLizebeth.siteName}. Seluruh hak cipta dilindungi.</p>
+      <p class="copyright">© <span data-current-year>{buildYear}</span> {EsterLizebeth.siteName}. Seluruh hak cipta dilindungi.</p>
     </div>
     <div class="foot-links">
       <a href="/privacy">Kebijakan Privasi</a>
