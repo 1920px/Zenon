@@ -64,7 +64,7 @@ Izin penambahan bot Discord saat ini `117760`, satu konstanta di `src/data/site.
   Button, InviteButton, Icon, Logo, SectionHeader, Card, CommandDemo, Nav,
   Footer, PriceCard, CommandRow, FaqItem, LegalHeading.
 - `src/layouts/` — layout dasar (meta/SEO/analytics) dan layout legal.
-- `src/pages/` — `/`, `/privacy`, `/terms`, dan halaman `404`.
+- `src/pages/` — `/`, `/privacy/`, `/terms/`, dan halaman `404`.
 - `tests/` — test fakta harga/perintah, env, demo, ikon, favicon, dan header keamanan.
 - `docs/panduan-kode.md` — pilihan teknis dan sumber dokumentasi resminya.
 - `scripts/check-osv.mjs` — audit CVE segar atas `package-lock.json` via OSV.
@@ -78,4 +78,10 @@ sendiri merek dagang pemilik FiveM dan dipakai sebatas merujuk FiveM.
 ## Signature
 
 Proyek ini memuat signature `EsterLizebeth`.
+
+## Lisensi
+
+Kode proyek ini berlisensi [MIT](LICENSE). Emblem FiveM pada aset di atas
+tidak termasuk dalam lisensi itu; emblem tersebut tetap merek dagang
+pemiliknya.
 
