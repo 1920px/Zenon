@@ -5,10 +5,9 @@ pemain server FiveM Indonesia. Premium untuk server Discord, Pantauan untuk
 pengguna sendiri. Halaman ini murni jualan: tanpa login dan tanpa dashboard.
 
 Stack: Astro (output statis) + TypeScript strict + Tailwind CSS, di-deploy ke
-Cloudflare Pages. JavaScript di browser hanya untuk demo animasi perintah di hero, animasi
-muncul saat scroll, dan kartu data terkini server apabila daftar server
-sudah diisi. Teks penting tetap ada di HTML awal. Proxy data CFX memakai Cloudflare Pages Function
-di `functions/api/cfx/[endpoint].ts`.
+Cloudflare Pages sebagai situs statis murni tanpa fungsi server. JavaScript
+di browser hanya untuk demo animasi perintah di hero dan animasi muncul saat
+scroll. Teks penting tetap ada di HTML awal.
 
 ## Jalan lokal
 
@@ -56,21 +55,16 @@ Izin penambahan bot Discord saat ini `68608`, satu konstanta di `src/data/site.t
 - Build command: `npm run build`
 - Build output directory: `dist`
 - Isi env di atas di pengaturan Pages (Production dan Preview).
-- Function proxy otomatis ter-deploy dari folder `functions/`;
-  `public/_routes.json` membatasi invocation Function hanya ke `/api/*`.
 
 ## Struktur
 
 - `src/data/site.ts` — satu sumber harga, perintah, fitur, pertanyaan yang sering diajukan, dan identitas situs.
-- `src/data/servers.ts` — satu sumber daftar server yang bisa dipantau;
-  kartu data terkini dan daftar izin proxy mengikuti file ini.
 - `src/components/` — komponen reusable satu bersama per jenis elemen:
   Button, InviteButton, Icon, SectionHeader, Card, CommandDemo, Nav,
-  Footer, PriceCard, ServerCard, CommandRow, FaqItem, LegalHeading.
+  Footer, PriceCard, CommandRow, FaqItem, LegalHeading.
 - `src/layouts/` — layout dasar (meta/SEO/analytics) dan layout legal.
 - `src/pages/` — `/`, `/privacy`, `/terms`.
-- `functions/api/cfx/[endpoint].ts` — proxy CFX terkunci allowlist, GET saja.
-- `tests/` — test fakta harga/perintah, env, dan proxy CFX.
+- `tests/` — test fakta harga/perintah dan env.
 - `docs/panduan-kode.md` — pilihan teknis dan sumber dokumentasi resminya.
 - `scripts/check-osv.mjs` — audit CVE segar atas `package-lock.json` via OSV.
 

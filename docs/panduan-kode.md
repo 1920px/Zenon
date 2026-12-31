@@ -18,17 +18,8 @@ sesuai `engines` Astro.
   tersedia di kode client; nilai env diganti saat build. Nama lama
   `VITE_DISCORD_*` tetap dibaca di sisi build sebagai fallback produksi.
   Sumber: https://docs.astro.build/en/guides/environment-variables/
-- **Pages Function file-based routing** di `functions/api/cfx/[endpoint].ts`;
-  handler per method `onRequestGet`/`onRequestOptions`, handler umum
-  `onRequest` untuk method lain (405). `_routes.json` membatasi invocation
-  Function hanya ke `/api/*` agar request statis tidak ikut memanggil Function.
-  Sumber: https://developers.cloudflare.com/pages/functions/routing/ dan
-  https://developers.cloudflare.com/pages/functions/api-reference/
 - **Sitemap integrasi resmi Astro** `@astrojs/sitemap` dengan `site` terisi.
   Sumber: https://docs.astro.build/en/guides/integrations-guide/sitemap/
 - **Bagian pertanyaan yang sering diajukan menggunakan `<details>` native**, demikian pula menu seluler, agar tidak perlu
   JavaScript untuk interaksi dasar. Sumber:
   https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details
-- **AbortSignal.timeout** untuk batas waktu fetch proxy dan client.
-  Sumber: https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static
-

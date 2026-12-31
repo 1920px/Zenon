@@ -1,7 +1,6 @@
 
 import { describe, expect, it } from 'vitest';
 import { EsterLizebeth, commands, faqs, features, prices } from '../src/data/site';
-import { servers } from '../src/data/servers';
 
 describe('fakta produk', () => {
   it('harga terkunci', () => {
@@ -21,6 +20,7 @@ describe('fakta produk', () => {
     const teks = [...commands.map((c) => c.desc), ...features.flatMap((f) => [f.title, f.body]), ...faqs.flatMap((f) => [f.q, f.a])].join(' ');
     expect(teks).not.toMatch(/\b(trial|member|pagination|scroll|hangus|menumpuk|mengklaim|terkonfigurasi)\b/i);
     expect(teks).toContain('kamu');
+    expect(teks).not.toMatch(/daftar server|belum tercantum|data terkini/i);
   });
   it('label akses perintah jelas', () => {
     expect(commands.find((c) => c.name === '/channel')?.access).toBe('Admin + Premium');
@@ -28,8 +28,5 @@ describe('fakta produk', () => {
   });
   it('ikon fitur memakai nama ikon SVG, bukan simbol', () => {
     expect(features.map((f) => f.icon)).toEqual(['users', 'search', 'hash', 'bell', 'server', 'clock']);
-  });
-  it('daftar server berbentuk array', () => {
-    expect(servers).toEqual([]);
   });
 });

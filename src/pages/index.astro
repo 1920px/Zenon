@@ -6,13 +6,9 @@ import InviteButton from '../components/InviteButton.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import Card from '../components/Card.astro';
 import PriceCard from '../components/PriceCard.astro';
-import ServerCard from '../components/ServerCard.astro';
 import CommandRow from '../components/CommandRow.astro';
 import FaqItem from '../components/FaqItem.astro';
 import { commands, faqs, features, prices } from '../data/site';
-import { servers } from '../data/servers';
-import { currentSiteEnv } from '../lib/env';
-const env = currentSiteEnv();
 const [premium30, premium90] = prices.premium;
 const [pantauan2, pantauan5] = prices.pantauan;
 ---
@@ -78,28 +74,13 @@ const [pantauan2, pantauan5] = prices.pantauan;
     <p class="pay-note">Pembayaran QRIS melalui Fansku dilakukan di Discord melalui <b>/premium</b>. Jumlah yang harus dibayar ditampilkan secara tepat pada kode QR sebelum pembayaran, dan biaya pembayaran ditanggung pembeli. Apabila masa aktif berakhir, fitur akan terkunci kembali hingga layanan diperpanjang.</p>
   </div></section>
 
-  <section class="block alt" id="server"><div class="wrap">
-    <SectionHeader title="Server yang dapat dipantau." body={servers.length ? 'Data jumlah pemain diperbarui secara berkala dari server FiveM yang didukung.' : 'Daftar server yang dapat dipantau sedang disiapkan. Tanyakan server kamu di server support sebelum berlangganan.'} />
-    {servers.length > 0 ? (
-      <div class="grid3">{servers.map((server) => <ServerCard server={server} />)}</div>
-    ) : (
-      <div class="grid2">
-        <article class="server-card reveal"><h3>Daftar server sedang disiapkan</h3><p class="live-note">Daftar akan ditampilkan setelah server selesai ditambahkan.</p><p class="cmd-desc">Setelah daftar tersedia, kartu berisi data terkini dari setiap server yang didukung akan ditampilkan pada bagian ini.</p></article>
-        <article class="request-card reveal" style="--d:.08s"><h3>Server kamu belum tercantum?</h3><p>Tanyakan atau ajukan penambahan server FiveM kamu ke daftar pemantauan Zenon-5M melalui server support kami.</p><Button href={env.supportInvite} variant="secondary" external>Ajukan Penambahan Server</Button></article>
-      </div>
-    )}
-    {servers.length > 0 && (
-      <div class="jalur reveal"><div><b>Server kamu belum tercantum?</b><p>Ajukan penambahan server FiveM kamu melalui server support kami.</p></div><Button href={env.supportInvite} variant="secondary" external>Ajukan Penambahan Server</Button></div>
-    )}
-  </div></section>
-
-  <section class="block" id="perintah"><div class="wrap">
+  <section class="block alt" id="perintah"><div class="wrap">
     <SectionHeader title="Perintah yang dipakai anggota setiap hari." body="Label di kanan menunjukkan akses yang dibutuhkan untuk setiap perintah." />
     <div class="cmd-table reveal">{commands.map((c) => <CommandRow name={c.name} desc={c.desc} access={c.access} />)}</div>
     <p class="pay-note">Tanpa Premium, perintah yang dapat digunakan hanya <b>/bantuan</b> dan <b>/premium</b>. Fitur cek pemain tersedia pada server Discord dengan Premium aktif, sedangkan Pantauan merupakan layanan terpisah untuk setiap pengguna.</p>
   </div></section>
 
-  <section class="block alt" id="faq"><div class="wrap">
+  <section class="block" id="faq"><div class="wrap">
     <SectionHeader title="Sebelum kamu invite." body="Jawaban singkat untuk pertanyaan yang paling sering diajukan. Pertanyaan lain bisa kamu tanyakan di server support." />
     <div class="faq-list reveal">{faqs.map((f) => <FaqItem q={f.q} a={f.a} />)}</div>
   </div></section>
@@ -112,44 +93,4 @@ const [pantauan2, pantauan5] = prices.pantauan;
     </div>
   </div></section>
 
-  {servers.length > 0 && (
-    <script>
-      import { capacityPercent, parseCfxPayload } from '../lib/cfx';
-      const cards = [...document.querySelectorAll('[data-server-card]')];
-      let running = false;
-      async function refresh() {
-        if (running) return;
-        running = true;
-        try {
-          await Promise.all(cards.map(async (card) => {
-            const endpoint = card.getAttribute('data-endpoint');
-            const count = card.querySelector('[data-count]');
-            const countOf = card.querySelector('[data-count-of]');
-            const bar = card.querySelector('[data-bar]');
-            const status = card.querySelector('[data-status]');
-            const updated = card.querySelector('[data-updated]');
-            const note = card.querySelector('[data-live-note]');
-            try {
-              const res = await fetch(`/api/cfx/${endpoint}`, { signal: AbortSignal.timeout(10000) });
-              if (!res.ok) throw new Error('bad response');
-              const data = parseCfxPayload({ Data: await res.json().then((j) => ({ clients: j.players, sv_maxclients: j.maxPlayers, hostname: j.hostname })) });
-              if (!data) throw new Error('bad payload');
-              if (count) count.textContent = String(data.players);
-              if (countOf) countOf.textContent = `/ ${data.maxPlayers} pemain online`;
-              if (bar instanceof HTMLElement) bar.style.width = `${capacityPercent(data)}%`;
-              if (status) { status.textContent = 'Online'; status.classList.add('on'); }
-              if (note) note.textContent = 'Data terkini dari server FiveM.';
-            } catch {
-              if (status) { status.textContent = 'Data belum tersedia'; status.classList.remove('on'); }
-              if (note && count?.textContent === '—') note.textContent = 'Server belum dapat dihubungi saat ini.';
-            } finally {
-              if (updated) updated.textContent = `Diperbarui ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`;
-            }
-          }));
-        } finally { running = false; }
-      }
-      refresh();
-      setInterval(refresh, 60000);
-    </script>
-  )}
 </Base>
