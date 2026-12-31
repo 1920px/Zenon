@@ -41,6 +41,7 @@ export const features = [
 ] as const;
 
 export const faqs = [
+  { q: 'Apa itu FiveM Player Finder?', a: 'FiveM Player Finder adalah sebutan komunitas untuk alat pencari pemain FiveM. Zenon-5M menjalankan peran itu langsung di Discord: /player menampilkan daftar pemain yang online, /cari dan /cari-id menemukan pemain dari nama atau Slot ID, dan Pantauan memberi notifikasi DM saat pemain yang kamu pantau online atau offline.' },
   { q: 'Bagaimana uji coba gratis selama 3 hari bekerja?', a: 'Admin server Discord membuka /premium, kemudian mengaktifkan uji coba. Uji coba berlaku selama 3 hari dan hanya tersedia satu kali untuk server Discord yang belum pernah menggunakan Premium. Seluruh fitur Premium dapat digunakan, kecuali Pantauan. Tidak ada penagihan otomatis setelah masa uji coba berakhir.' },
   { q: 'Apa perbedaan Premium dan Pantauan?', a: 'Premium berlaku untuk satu server Discord: semua anggota bisa cek pemain online di channel yang ditentukan admin. Pantauan berlaku untuk kamu sendiri: kamu bisa memantau pemain tertentu di berbagai server yang didukung dan menerima notifikasi DM saat dia online atau offline.' },
   { q: 'Bagaimana cara melakukan pembayaran?', a: 'Pembayaran dilakukan di Discord melalui /premium dengan QRIS melalui Fansku. Jumlah yang harus dibayar ditampilkan secara tepat pada kode QR sebelum pembayaran dilakukan, dan biaya pembayaran ditanggung pembeli.' },

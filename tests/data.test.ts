@@ -59,3 +59,26 @@ describe('fakta produk', () => {
     expect(terms).toContain('Tidak ada penagihan otomatis');
   });
 });
+
+describe('SEO', () => {
+  it('kata kunci FiveM Player Finder ada di title, hero, dan FAQ', () => {
+    const index = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+    expect(index).toContain('title="Zenon-5M — FiveM Player Finder untuk Discord"');
+    expect(index).toContain('Sebagai FiveM Player Finder di Discord');
+    expect(faqs[0].q).toBe('Apa itu FiveM Player Finder?');
+  });
+  it('URL legal seragam dengan garis miring akhir', () => {
+    for (const [file, path] of [['privacy', '/privacy/'], ['terms', '/terms/']] as const) {
+      const page = readFileSync(new URL(`../src/pages/${file}.astro`, import.meta.url), 'utf8');
+      expect(page).toContain(`path="${path}"`);
+    }
+    const footer = readFileSync(new URL('../src/components/Footer.astro', import.meta.url), 'utf8');
+    expect(footer).toContain('href="/privacy/"');
+    expect(footer).toContain('href="/terms/"');
+  });
+  it('judul embed demo bukan heading', () => {
+    const demo = readFileSync(new URL('../src/components/CommandDemo.astro', import.meta.url), 'utf8');
+    expect(demo).not.toContain('<h3>');
+    expect(demo).toContain('class="result-title"');
+  });
+});

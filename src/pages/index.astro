@@ -10,14 +10,15 @@ import CommandRow from '../components/CommandRow.astro';
 import FaqItem from '../components/FaqItem.astro';
 import Icon from '../components/Icon.astro';
 import { commands, faqs, features, prices } from '../data/site';
+import { homeStructuredData } from '../lib/schema';
 const [premium30, premium90] = prices.premium;
 const [pantauan2, pantauan5] = prices.pantauan;
 ---
-<Base title="Zenon-5M — Bot Discord Pemantau Pemain FiveM" description="Cek pemain FiveM yang online langsung dari Discord. Premium mulai Rp24.999 per 30 hari, uji coba gratis 3 hari, Pantauan mulai Rp9.999.">
+<Base title="Zenon-5M — FiveM Player Finder untuk Discord" description="Cek pemain FiveM yang online langsung dari Discord. Premium mulai Rp24.999 per 30 hari, uji coba gratis 3 hari, Pantauan mulai Rp9.999." structuredData={homeStructuredData()}>
   <div class="hero"><div class="wrap"><div class="hero-grid">
     <div>
       <h1>Cek siapa yang <span class="hl">online</span> di server FiveM, langsung dari Discord.</h1>
-      <p class="sub">Zenon-5M membantu admin dan anggota server Discord kamu cek daftar pemain yang online, cari pemain berdasarkan nama atau Slot ID, dan terima notifikasi DM saat pemain yang dipantau online atau offline.</p>
+      <p class="sub">Sebagai FiveM Player Finder di Discord, Zenon-5M membantu admin dan anggota server Discord kamu cek daftar pemain yang online, cari pemain berdasarkan nama atau Slot ID, dan terima notifikasi DM saat pemain yang dipantau online atau offline.</p>
       <div class="cta">
         <InviteButton />
         <InviteButton variant="secondary">Invite, lalu Coba Gratis 3 Hari</InviteButton>

@@ -28,3 +28,15 @@ describe('header keamanan dan halaman 404', () => {
     expect(notFound).toContain('InviteButton');
   });
 });
+
+describe('structured data dan CSP', () => {
+  it('hash JSON-LD beranda terdaftar di CSP tanpa unsafe-inline', async () => {
+    const { createHash } = await import('node:crypto');
+    const { homeStructuredData } = await import('../src/lib/schema');
+    const hash = createHash('sha256').update(homeStructuredData()).digest('base64');
+    expect(headers).toContain(`'sha256-${hash}'`);
+    const schema = JSON.parse(homeStructuredData());
+    expect(schema['@graph'].map((n: { '@type': string }) => n['@type'])).toEqual(['SoftwareApplication', 'FAQPage']);
+    expect(homeStructuredData()).not.toMatch(/aggregateRating|review/i);
+  });
+});
