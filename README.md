@@ -5,8 +5,9 @@ pemain server FiveM Indonesia. Premium untuk server Discord, Pantauan untuk
 pengguna sendiri. Halaman ini murni jualan: tanpa login dan tanpa dashboard.
 
 Stack: Astro (output statis) + TypeScript strict + Tailwind CSS, di-deploy ke
-Cloudflare Pages. JavaScript di browser hanya untuk kartu data terkini server apabila
-daftar server sudah diisi. Proxy data CFX memakai Cloudflare Pages Function
+Cloudflare Pages. JavaScript di browser hanya untuk demo animasi perintah di hero, animasi
+muncul saat scroll, dan kartu data terkini server apabila daftar server
+sudah diisi. Teks penting tetap ada di HTML awal. Proxy data CFX memakai Cloudflare Pages Function
 di `functions/api/cfx/[endpoint].ts`.
 
 ## Jalan lokal
@@ -64,12 +65,12 @@ Izin penambahan bot Discord saat ini `68608`, satu konstanta di `src/data/site.t
 - `src/data/servers.ts` — satu sumber daftar server yang bisa dipantau;
   kartu data terkini dan daftar izin proxy mengikuti file ini.
 - `src/components/` — komponen reusable satu bersama per jenis elemen:
-  Button, InviteButton, Chip, SectionHeader, Card, EmbedExample, Nav,
+  Button, InviteButton, Icon, SectionHeader, Card, CommandDemo, Nav,
   Footer, PriceCard, ServerCard, CommandRow, FaqItem, LegalHeading.
 - `src/layouts/` — layout dasar (meta/SEO/analytics) dan layout legal.
 - `src/pages/` — `/`, `/privacy`, `/terms`.
 - `functions/api/cfx/[endpoint].ts` — proxy CFX terkunci allowlist, GET saja.
-- `tests/` — 11 test fakta harga/perintah, env, dan proxy CFX.
+- `tests/` — test fakta harga/perintah, env, dan proxy CFX.
 - `docs/panduan-kode.md` — pilihan teknis dan sumber dokumentasi resminya.
 - `scripts/check-osv.mjs` — audit CVE segar atas `package-lock.json` via OSV.
 

@@ -11,7 +11,7 @@ describe('fakta produk', () => {
   });
   it('sembilan perintah Indonesia', () => {
     expect(commands.map((c) => c.name)).toEqual(['/player','/cari','/cari-id','/pantau','/hapus-pantau','/daftar-pantau','/bantuan','/premium','/channel']);
-    expect(commands.filter((c) => c.access === 'Bebas').map((c) => c.name)).toEqual(['/bantuan', '/premium']);
+    expect(commands.filter((c) => c.access === 'Tanpa Premium').map((c) => c.name)).toEqual(['/bantuan', '/premium']);
   });
   it('signature terpakai sebagai identitas situs', () => {
     expect(EsterLizebeth.author).toBe('EsterLizebeth');
@@ -21,6 +21,13 @@ describe('fakta produk', () => {
     const teks = [...commands.map((c) => c.desc), ...features.flatMap((f) => [f.title, f.body]), ...faqs.flatMap((f) => [f.q, f.a])].join(' ');
     expect(teks).not.toMatch(/\b(trial|member|pagination|scroll|hangus|menumpuk|mengklaim|terkonfigurasi)\b/i);
     expect(teks).toContain('kamu');
+  });
+  it('label akses perintah jelas', () => {
+    expect(commands.find((c) => c.name === '/channel')?.access).toBe('Admin + Premium');
+    expect(commands.map((c) => c.access)).not.toContain('Bebas');
+  });
+  it('ikon fitur memakai nama ikon SVG, bukan simbol', () => {
+    expect(features.map((f) => f.icon)).toEqual(['users', 'search', 'hash', 'bell', 'server', 'clock']);
   });
   it('daftar server berbentuk array', () => {
     expect(servers).toEqual([]);
