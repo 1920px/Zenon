@@ -21,10 +21,20 @@ const players = [
     <span class="demo-step" data-step="3"><i>3</i>Notifikasi DM Pantauan</span>
   </div>
   <div class="stage">
+    <div class="msg context">
+      <div class="ava member" aria-hidden="true">N</div>
+      <div><span class="who">NadiaRP</span><span class="when">hari ini</span><br /><span class="context-text">Ada yang lagi online di server?</span></div>
+    </div>
+    <div class="msg context">
+      <div class="ava member2" aria-hidden="true">B</div>
+      <div><span class="who">BimoSantoso</span><span class="when">hari ini</span><br /><span class="context-text">Cek pakai Zenon aja, bentar.</span></div>
+    </div>
     <div class="msg" id="userMsg">
       <div class="ava user" aria-hidden="true">K</div>
       <div><span class="who">kamu</span><span class="when">hari ini</span><br /><span class="cmdtext">/player</span></div>
     </div>
+    <div class="result-slot">
+    <div class="skeleton" aria-hidden="true"><span class="sk-title"></span><span class="sk-row"></span><span class="sk-row"></span><span class="sk-row"></span><span class="sk-row"></span></div>
     <div class="typing" id="typing">
       <div class="ava bot" aria-hidden="true">Z</div>
       <span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -37,9 +47,13 @@ const players = [
         <div class="prow"><span class="pname"><span class="dot" aria-hidden="true"></span>{name}</span><span class="slot">{slot}</span></div>
       ))}
     </div>
+    </div>
+    <div class="dm-slot">
+    <div class="dm-ghost" aria-hidden="true"><span class="ghost-ava"></span><span class="ghost-lines"><i></i><i></i></span></div>
     <div class="dm" id="dm">
       <div class="ava" aria-hidden="true">Z</div>
       <div><b>Zenon-5M · Pantauan</b><p><b>RakaPratama</b> baru saja online di Server Contoh RP.</p></div>
+    </div>
     </div>
   </div>
   <div class="inputbar" aria-hidden="true">
@@ -104,10 +118,10 @@ const players = [
       ph?.classList.remove('is-hidden');
       userMsg?.classList.add('show');
     });
-    at(2150, () => typing?.classList.add('show'));
-    at(3300, () => { typing?.classList.remove('show'); result?.classList.add('show'); setStep(2); });
-    at(5600, () => { dm?.classList.add('show'); setStep(3); });
-    at(9200, () => { if (!paused) play(); });
+    at(2050, () => typing?.classList.add('show'));
+    at(3900, () => { typing?.classList.remove('show'); result?.classList.add('show'); setStep(2); });
+    at(6500, () => { dm?.classList.add('show'); setStep(3); });
+    at(10200, () => { if (!paused) play(); });
   }
 
   if (reduced) {
