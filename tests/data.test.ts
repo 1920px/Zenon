@@ -33,10 +33,29 @@ describe('fakta produk', () => {
 
   it('privasi menyebut masa simpan dan penghapusan tanpa angka karangan', () => {
     const privacy = readFileSync(new URL('../src/pages/privacy.astro', import.meta.url), 'utf8');
-    expect(privacy).toContain('Masa Simpan dan Penghapusan Data');
+    expect(privacy).toContain('Penyimpanan dan Keamanan');
     expect(privacy).toContain('selama layanan kamu aktif');
     expect(privacy).toContain('meminta penghapusan data');
     expect(privacy).toContain('server support');
     expect(privacy).not.toMatch(/refund/i);
+  });
+
+  it('legal memakai struktur lama dengan fakta sekarang', () => {
+    const privacy = readFileSync(new URL('../src/pages/privacy.astro', import.meta.url), 'utf8');
+    const terms = readFileSync(new URL('../src/pages/terms.astro', import.meta.url), 'utf8');
+    for (const teks of [privacy, terms]) {
+      expect(teks).toContain('updated="1 Januari 2027"');
+      expect(teks).toContain('OOC (Out of Character)');
+      expect(teks).toContain('mixing');
+      expect(teks).toContain('otomatis terhapus setelah 1 minggu');
+      expect(teks).not.toMatch(/refund|\/5m|whitelist|CFX/i);
+    }
+    expect(privacy).toContain('Cloudflare Web Analytics');
+    expect(privacy).toContain('Cloudflare Pages');
+    for (const harga of ['Rp24.999', 'Rp64.999', 'Rp9.999', 'Rp19.999']) {
+      expect(terms).toContain(harga);
+    }
+    expect(terms).toContain('tidak meminta izin Administrator');
+    expect(terms).toContain('Tidak ada penagihan otomatis');
   });
 });

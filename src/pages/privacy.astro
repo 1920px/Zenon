@@ -4,20 +4,58 @@ import LegalHeading from '../components/LegalHeading.astro';
 import { currentSiteEnv } from '../lib/env';
 const env = currentSiteEnv();
 ---
-<Legal title="Kebijakan Privasi" description="Data yang diproses Zenon-5M, pembayaran melalui Fansku, dan statistik pengunjung situs web." path="/privacy" updated="1 Januari 2027">
-  <LegalHeading title="Data yang Diproses Bot" />
-  <p>Zenon-5M memproses data yang diperlukan agar bot dapat bekerja, yaitu ID server Discord (guild), ID channel yang sudah diatur, dan ID pengguna Discord yang menggunakan perintah atau membeli layanan.</p>
-  <p>Data Pantauan meliputi pemain yang kamu pantau beserta status terakhirnya, yaitu online atau offline, agar notifikasi DM dapat dikirim.</p>
-  <p>Data pesanan dan pembayaran melalui Fansku yang diperlukan meliputi layanan yang dibeli, status pembayaran, dan masa aktif Premium atau Pantauan kamu.</p>
-  <p>Data pemain server FiveM yang tersedia untuk publik ditampilkan ketika kamu menjalankan perintah pemeriksaan pemain.</p>
-  <LegalHeading title="Tujuan Penggunaan Data" />
-  <p>Data tersebut hanya digunakan untuk menjalankan layanan, yaitu menjawab perintah, mengirim notifikasi Pantauan, mengaktifkan masa Premium atau Pantauan, dan mengirim pengingat masa aktif. Kami tidak menjual data kamu kepada pihak lain.</p>
-  <LegalHeading title="Pembayaran" />
-  <p>Pembayaran QRIS diproses melalui Fansku. Zenon-5M menerima status pembayaran dari Fansku untuk mengaktifkan layanan kamu. Rincian pembayaran kamu tunduk pada kebijakan Fansku dan penyedia pembayaran yang kamu gunakan.</p>
-  <LegalHeading title="Statistik Pengunjung Situs Web" />
-  <p>Situs web ini menggunakan Cloudflare Web Analytics, yaitu layanan statistik pengunjung dari Cloudflare, untuk mengetahui jumlah kunjungan halaman secara umum.</p>
-  <LegalHeading title="Masa Simpan dan Penghapusan Data" />
-  <p>Data disimpan selama layanan kamu aktif dan selama masih diperlukan untuk menjalankan layanan tersebut. Apabila kamu ingin meminta penghapusan data kamu, ajukan permintaan melalui server support kami di Discord.</p>
-  <LegalHeading title="Kontak" />
-  <p>Pertanyaan mengenai data kamu dapat diajukan melalui <a href={env.supportInvite} target="_blank" rel="noopener noreferrer"><b>server support kami di Discord</b></a>.</p>
+<Legal title="Kebijakan Privasi" description="Data yang diproses Zenon-5M, klasifikasi data OOC, pembayaran melalui Fansku, dan statistik pengunjung situs web." path="/privacy" updated="1 Januari 2027">
+  <LegalHeading title="1. Pendahuluan" />
+  <p>Zenon-5M ("Bot", "kami") adalah bot Discord yang menyediakan layanan pemantauan pemain untuk server FiveM. Kebijakan Privasi ini menjelaskan data apa saja yang kami kumpulkan, bagaimana data tersebut digunakan, dan bagaimana kami melindunginya saat kamu menggunakan Bot di server Discord kamu.</p>
+
+  <LegalHeading title="2. Data yang Kami Kumpulkan" />
+  <ul>
+    <li><strong>ID pengguna Discord</strong> — digunakan untuk menjawab perintah, mengirim notifikasi DM Pantauan, dan mengelola masa aktif Pantauan kamu.</li>
+    <li><strong>ID server Discord (guild) dan ID channel</strong> — digunakan untuk mengaitkan Premium dan channel yang sudah diatur dengan server Discord kamu.</li>
+    <li><strong>Nama pemain FiveM yang dipantau</strong> — disimpan hanya untuk keperluan fitur Pantauan yang kamu aktifkan sendiri melalui perintah <code>/pantau</code>, beserta status terakhirnya, yaitu online atau offline.</li>
+    <li><strong>Data pesanan</strong> — layanan yang dibeli, status pembayaran dari Fansku, dan masa aktif Premium atau Pantauan kamu.</li>
+  </ul>
+  <p>Kami <strong>tidak</strong> mengumpulkan kata sandi, alamat email, atau informasi pribadi lain di luar yang disebutkan di atas. Rincian pembayaran kamu diproses oleh Fansku dan penyedia pembayaran yang kamu gunakan, bukan disimpan oleh Bot.</p>
+
+  <LegalHeading title="3. Klasifikasi Data: OOC (Out of Character)" />
+  <div class="legal-note">
+    <p><strong>Penting untuk pengguna di server Roleplay.</strong> Seluruh data yang dikumpulkan dan ditampilkan oleh Bot adalah data <strong>OOC (Out of Character)</strong>, artinya data ini berasal dari luar konteks roleplay dan <strong>tidak boleh digunakan</strong> untuk kepentingan IC (In-Character) di dalam game. Menggunakan data ini dalam konteks roleplay dianggap sebagai <strong>mixing</strong> dan dapat melanggar peraturan server Roleplay kamu.</p>
+  </div>
+  <p>Jenis data OOC yang dikumpulkan dan ditampilkan meliputi:</p>
+  <ul>
+    <li><strong>Status online/offline pemain</strong> — informasi kapan seseorang masuk atau keluar server.</li>
+    <li><strong>Durasi sesi bermain</strong> — berapa lama seseorang telah bermain, sebagaimana ditampilkan pada notifikasi Pantauan.</li>
+    <li><strong>Daftar pemain yang sedang online</strong> — nama dan Slot ID pemain, kapasitas server, dan jumlah pemain aktif.</li>
+    <li><strong>Daftar Pantauan</strong> — daftar pemain yang kamu pantau secara personal.</li>
+  </ul>
+
+  <LegalHeading title="4. Sumber Data Server FiveM" />
+  <p>Data status server, meliputi jumlah pemain online, kapasitas, dan daftar pemain, diambil dari data server FiveM yang tersedia untuk publik pada server yang didukung. Kami tidak memodifikasi, menjual, atau membagikan data ini kepada pihak ketiga lain.</p>
+
+  <LegalHeading title="5. Akses Premium dan Pantauan" />
+  <p>Fitur pemeriksaan pemain, yaitu <code>/player</code>, <code>/cari</code>, dan <code>/cari-id</code>, hanya berjalan pada server Discord dengan Premium atau uji coba yang aktif, di channel yang sudah diatur admin melalui <code>/channel</code>. Fitur Pantauan, yaitu <code>/pantau</code>, <code>/hapus-pantau</code>, dan <code>/daftar-pantau</code>, melekat pada akun pengguna yang membeli Pantauan. Perintah <code>/bantuan</code> dan <code>/premium</code> dapat digunakan tanpa Premium.</p>
+  <p>Admin server Discord bertanggung jawab mengatur channel tempat Bot digunakan dan memastikan anggotanya memahami batasan penggunaan data OOC, mengingat daftar pemain dan notifikasi DM mengandung data OOC yang sensitif.</p>
+
+  <LegalHeading title="6. Notifikasi DM dan Privasi Pemain" />
+  <p>Pesan DM notifikasi online/offline yang dikirim Bot bersifat <strong>privat dan OOC</strong>. Notifikasi ini hanya ditujukan untuk pengguna yang mengaktifkan Pantauan dan <strong>tidak boleh disebarkan</strong> ke publik, misalnya ke channel Discord atau pihak ketiga, tanpa persetujuan pemain yang bersangkutan.</p>
+  <p>Untuk menjaga privasi, pesan DM notifikasi akan <strong>otomatis terhapus setelah 1 minggu</strong>.</p>
+
+  <LegalHeading title="7. Pembayaran" />
+  <p>Pembelian Premium dan Pantauan dilakukan di Discord melalui <code>/premium</code> dengan pembayaran QRIS melalui Fansku. Zenon-5M menerima status pembayaran dari Fansku untuk mengaktifkan layanan kamu. Rincian pembayaran kamu tunduk pada kebijakan Fansku dan penyedia pembayaran yang kamu gunakan.</p>
+
+  <LegalHeading title="8. Statistik Pengunjung Situs Web" />
+  <p>Situs web ini dihosting pada Cloudflare Pages dan menggunakan Cloudflare Web Analytics, yaitu layanan statistik pengunjung dari Cloudflare, untuk mengetahui jumlah kunjungan halaman secara umum.</p>
+
+  <LegalHeading title="9. Penyimpanan dan Keamanan" />
+  <p>Data yang kami simpan dibatasi seminimal mungkin dan hanya digunakan untuk menjalankan fitur Bot, yaitu menjawab perintah, mengirim notifikasi Pantauan, mengaktifkan masa Premium atau Pantauan, dan mengirim pengingat masa aktif. Kami tidak menjual data kamu kepada pihak lain. Kami menerapkan langkah keamanan yang wajar untuk melindungi data dari akses tidak sah, namun tidak ada sistem yang sepenuhnya aman.</p>
+  <p>Data disimpan selama layanan kamu aktif dan selama masih diperlukan untuk menjalankan layanan tersebut.</p>
+
+  <LegalHeading title="10. Hak Pengguna" />
+  <p>Kamu dapat berhenti memantau pemain kapan saja melalui perintah <code>/hapus-pantau</code>. Apabila kamu ingin meminta penghapusan data kamu, ajukan permintaan melalui server support kami di Discord.</p>
+
+  <LegalHeading title="11. Perubahan Kebijakan" />
+  <p>Kebijakan Privasi ini dapat diperbarui sewaktu-waktu. Perubahan signifikan akan diinformasikan melalui server support kami di Discord.</p>
+
+  <LegalHeading title="12. Kontak" />
+  <p>Pertanyaan seputar privasi dapat disampaikan melalui <a href={env.supportInvite} target="_blank" rel="noopener noreferrer"><b>server support kami di Discord</b></a>.</p>
 </Legal>

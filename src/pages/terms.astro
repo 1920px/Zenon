@@ -4,16 +4,80 @@ import LegalHeading from '../components/LegalHeading.astro';
 import { currentSiteEnv } from '../lib/env';
 const env = currentSiteEnv();
 ---
-<Legal title="Ketentuan Layanan" description="Layanan Premium, Pantauan, dan uji coba Zenon-5M, masa aktif, serta penggunaan yang wajar." path="/terms" updated="31 Desember 2026">
-  <LegalHeading title="Layanan" />
-  <p>Zenon-5M adalah bot Discord untuk memantau pemain server FiveM. Layanan yang tersedia meliputi Premium untuk setiap server Discord, Pantauan untuk setiap pengguna, dan uji coba Premium gratis selama 3 hari yang hanya tersedia satu kali untuk server Discord yang belum pernah menggunakan Premium, tanpa mencakup Pantauan.</p>
-  <LegalHeading title="Masa Aktif dan Perpanjangan" />
-  <p>Premium berlaku selama 30 atau 90 hari untuk setiap server Discord. Pantauan berlaku selama 15 hari untuk setiap pengguna sesuai dengan jumlah slot yang dibeli. Perpanjangan menambah masa aktif dari tanggal berakhir saat ini, sehingga sisa masa tidak hilang. Apabila masa aktif berakhir, fitur akan terkunci kembali hingga layanan diperpanjang. Tidak ada penagihan otomatis.</p>
+<Legal title="Ketentuan Layanan" description="Layanan Premium, Pantauan, dan uji coba Zenon-5M, larangan mixing, masa aktif, serta penggunaan yang wajar." path="/terms" updated="1 Januari 2027">
+  <LegalHeading title="1. Penerimaan Ketentuan" />
+  <p>Dengan mengundang dan menggunakan Zenon-5M ("Bot") di server Discord kamu, kamu dianggap telah membaca, memahami, dan menyetujui seluruh ketentuan yang tercantum di halaman ini.</p>
+
+  <LegalHeading title="2. Deskripsi Layanan" />
+  <p>Zenon-5M adalah bot Discord yang menyediakan fitur pemantauan pemain untuk server FiveM yang didukung, meliputi daftar pemain yang online, pencarian pemain berdasarkan nama dan Slot ID, notifikasi DM online/offline, dan durasi sesi bermain. Seluruh data yang disajikan oleh Bot bersifat <strong>Out of Character (OOC)</strong>.</p>
+  <p>Perintah yang tersedia meliputi <code>/player</code>, <code>/cari</code>, <code>/cari-id</code>, <code>/pantau</code>, <code>/hapus-pantau</code>, <code>/daftar-pantau</code>, <code>/bantuan</code>, <code>/premium</code>, dan <code>/channel</code>. Tanpa Premium, hanya <code>/bantuan</code> dan <code>/premium</code> yang dapat digunakan.</p>
+  <p>Tautan Invite Bot meminta izin Discord seperlunya saja, yaitu melihat channel, mengirim pesan, menyematkan tautan, melampirkan file untuk kode QR pembayaran, dan membaca riwayat pesan. Bot tidak meminta izin Administrator.</p>
+
+  <LegalHeading title="3. Premium, Pantauan, dan Uji Coba" />
+  <ul>
+    <li><strong>Premium</strong> berlaku untuk satu server Discord: Rp24.999 selama 30 hari atau Rp64.999 selama 90 hari. Seluruh anggota server dapat memeriksa pemain online di channel yang sudah diatur admin.</li>
+    <li><strong>Pantauan</strong> berlaku untuk satu pengguna: Rp9.999 untuk 2 slot atau Rp19.999 untuk 5 slot, masing-masing selama 15 hari. Satu slot berarti satu pemain yang dipantau, dan kamu menerima notifikasi DM saat pemain tersebut online atau offline.</li>
+    <li><strong>Uji coba Premium</strong> berlaku selama 3 hari dan hanya tersedia satu kali untuk server Discord yang belum pernah menggunakan Premium. Uji coba mencakup fitur Premium, tetapi tidak mencakup Pantauan.</li>
+  </ul>
+
+  <LegalHeading title="4. Masa Aktif dan Pembayaran" />
   <p>Pembelian dilakukan di Discord melalui <code>/premium</code> dengan pembayaran QRIS melalui Fansku. Jumlah yang harus dibayar ditampilkan secara tepat pada kode QR sebelum pembayaran dilakukan, dan biaya pembayaran ditanggung pembeli.</p>
-  <LegalHeading title="Penggunaan yang Wajar" />
-  <p>Gunakan Zenon-5M sesuai dengan aturan Discord, aturan FiveM, dan aturan setiap server FiveM. Data pemain yang ditampilkan merupakan data yang tersedia untuk publik dari server FiveM. Penyalahgunaan layanan dapat mengakibatkan penghentian akses kamu.</p>
-  <LegalHeading title="Ketersediaan Layanan" />
-  <p>Kami berupaya menjaga bot tetap online dan datanya tetap mutakhir. Namun, ketersediaan layanan dan data server FiveM tidak dijamin sepenuhnya. Gangguan pada Discord, FiveM, atau server yang dipantau dapat menyebabkan data terlambat ditampilkan atau untuk sementara tidak tersedia.</p>
-  <LegalHeading title="Kontak" />
-  <p>Pertanyaan mengenai layanan ini dapat diajukan melalui <a href={env.supportInvite} target="_blank" rel="noopener noreferrer"><b>server support kami di Discord</b></a>.</p>
+  <p>Perpanjangan sebelum masa aktif berakhir menambah masa aktif dari tanggal berakhir saat ini, sehingga sisa masa tidak hilang. Ketentuan ini berlaku untuk Premium dan Pantauan. Apabila masa aktif berakhir, fitur akan terkunci kembali hingga layanan diperpanjang. Tidak ada penagihan otomatis; kamu menentukan sendiri waktu pembelian berikutnya melalui <code>/premium</code>.</p>
+
+  <LegalHeading title="5. Sumber Data dan Akurasi" />
+  <p>Data status server FiveM, meliputi jumlah pemain, kapasitas, dan status online/offline, diambil dari data server FiveM yang tersedia untuk publik pada server yang didukung. Kami tidak mengontrol infrastruktur server FiveM tersebut dan tidak dapat menjamin data yang ditampilkan selalu sepenuhnya akurat atau mutakhir, terutama apabila terjadi gangguan pada server yang dipantau.</p>
+
+  <LegalHeading title="6. Larangan Mixing (IC/OOC)" />
+  <div class="legal-note">
+    <p><strong>Ketentuan ini sangat penting untuk pengguna di server Roleplay.</strong> Seluruh informasi yang diberikan oleh Bot, termasuk nama pemain yang sedang online atau offline, durasi sesi, dan daftar Pantauan, adalah data <strong>OOC (Out of Character)</strong>. Menggunakan data OOC ini untuk kepentingan <strong>IC (In-Character)</strong> di dalam game dianggap sebagai <strong>mixing</strong> dan melanggar peraturan di hampir semua server Roleplay FiveM.</p>
+  </div>
+  <p>Contoh pelanggaran mixing yang dilarang:</p>
+  <ul>
+    <li>Mengetahui seseorang sedang online dari Bot, lalu mendatangi atau berinteraksi dengan pemain tersebut di dalam game tanpa alasan IC yang sah.</li>
+    <li>Menggunakan data Pantauan atau notifikasi DM untuk memantau pergerakan pemain lain di dalam roleplay, misalnya mengetahui kapan seseorang masuk server untuk menyergap, menghindari, atau menguntit secara IC.</li>
+    <li>Memberitahu pemain lain secara IC bahwa kamu tahu mereka sedang online atau offline, atau telah bermain selama sekian jam, padahal informasi tersebut berasal dari Bot.</li>
+    <li>Menggunakan daftar pemain online untuk menentukan lokasi, memilih target, atau membuat keputusan roleplay berdasarkan data OOC.</li>
+  </ul>
+  <p><strong>Tanggung jawab sepenuhnya ada pada pengguna</strong> untuk memastikan penggunaan Bot tidak melanggar peraturan mixing di server Roleplay tempat mereka bermain. Kami tidak bertanggung jawab atas sanksi yang dikenakan oleh server Roleplay akibat penggunaan data dari Bot secara tidak wajar.</p>
+
+  <LegalHeading title="7. Penggunaan yang Wajar" />
+  <p>Kamu setuju untuk tidak menyalahgunakan Bot, termasuk namun tidak terbatas pada:</p>
+  <ul>
+    <li>Melakukan spam perintah secara berlebihan.</li>
+    <li>Mencoba mengeksploitasi bug atau celah keamanan Bot.</li>
+    <li>Menggunakan Bot untuk tujuan yang melanggar Ketentuan Layanan Discord, aturan FiveM, atau aturan server FiveM yang dipantau.</li>
+    <li>Menyalahgunakan fitur Pantauan untuk memata-matai pihak lain di luar tujuan pemantauan server yang wajar.</li>
+    <li>Menggunakan data dari Bot untuk keperluan menguntit, pelecehan, atau intimidasi terhadap pemain lain.</li>
+  </ul>
+  <p>Penyalahgunaan layanan dapat mengakibatkan penghentian akses kamu.</p>
+
+  <LegalHeading title="8. Akses Premium dan Pantauan" />
+  <p>Fitur pemeriksaan pemain hanya berjalan pada server Discord dengan Premium atau uji coba yang aktif, di channel yang sudah diatur admin server melalui <code>/channel</code>. Pengaturan channel dan pengaktifan uji coba hanya dapat dilakukan oleh admin server Discord yang bersangkutan, dan pengelolaannya menjadi tanggung jawab admin server, bukan tanggung jawab kami.</p>
+  <p>Pantauan melekat pada akun pengguna yang membelinya dan tidak bergantung pada Premium server Discord tempat pembelian dilakukan. Admin server disarankan memastikan anggotanya memahami batasan penggunaan data OOC di server Roleplay mereka.</p>
+
+  <LegalHeading title="9. Notifikasi DM dan Privasi Pemain" />
+  <p>Fitur notifikasi DM online/offline bersifat privat dan hanya ditujukan untuk pengguna yang mengaktifkan Pantauan. Kamu <strong>tidak diperkenankan</strong> menyebarkan isi notifikasi DM, berupa tangkapan layar atau salinan teks, ke publik, channel Discord lainnya, atau pihak ketiga tanpa persetujuan pemain yang bersangkutan.</p>
+  <p>Pesan DM yang dikirim Bot akan <strong>otomatis terhapus setelah 1 minggu</strong>.</p>
+
+  <LegalHeading title="10. Ketersediaan Layanan" />
+  <p>Kami berupaya menjaga Bot tetap online dan datanya tetap mutakhir, namun tidak menjamin layanan akan selalu tersedia tanpa gangguan. Pemeliharaan, pembaruan, atau gangguan pihak ketiga, termasuk Discord, FiveM, dan server yang dipantau, dapat menyebabkan Bot tidak berfungsi sementara waktu atau data terlambat ditampilkan.</p>
+
+  <LegalHeading title="11. Batasan Tanggung Jawab" />
+  <p>Bot disediakan "sebagaimana adanya" tanpa jaminan apa pun. Kami tidak bertanggung jawab atas:</p>
+  <ul>
+    <li>Kerugian langsung maupun tidak langsung yang timbul akibat penggunaan atau ketidakmampuan menggunakan Bot.</li>
+    <li>Sanksi dari server Roleplay akibat pelanggaran mixing atau peraturan lainnya.</li>
+    <li>Kesalahan data yang bersumber dari server FiveM yang dipantau atau gangguan Discord.</li>
+    <li>Kesalahan konfigurasi oleh admin server atau pengguna.</li>
+    <li>Penyalahgunaan fitur Bot oleh pihak lain di server yang sama.</li>
+  </ul>
+
+  <LegalHeading title="12. Perubahan Layanan" />
+  <p>Kami berhak menambah, mengubah, atau menghentikan fitur Bot kapan saja tanpa pemberitahuan sebelumnya, termasuk kemungkinan menghentikan layanan secara permanen.</p>
+
+  <LegalHeading title="13. Perubahan Ketentuan" />
+  <p>Ketentuan ini dapat diperbarui sewaktu-waktu. Penggunaan Bot secara berkelanjutan setelah perubahan dianggap sebagai persetujuan terhadap ketentuan yang telah diperbarui.</p>
+
+  <LegalHeading title="14. Kontak" />
+  <p>Pertanyaan seputar ketentuan layanan dapat disampaikan melalui <a href={env.supportInvite} target="_blank" rel="noopener noreferrer"><b>server support kami di Discord</b></a>.</p>
 </Legal>
