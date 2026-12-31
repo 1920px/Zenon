@@ -77,7 +77,8 @@ sendiri merek dagang pemilik FiveM dan dipakai sebatas merujuk FiveM.
 
 ## Signature
 
-Proyek ini memuat signature `EsterLizebeth`.
+Signature `EsterLizebeth` ada di `src/data/site.ts` sebagai konstanta
+identitas situs, dipakai di layout, footer, dan structured data.
 
 ## Lisensi
 
