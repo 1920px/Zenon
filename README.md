@@ -75,5 +75,5 @@ Izin penambahan bot Discord saat ini `68608`, satu konstanta di `src/data/site.t
 
 ## Signature
 
-EsterLizebeth
+Proyek ini memuat signature `EsterLizebeth`.
 
