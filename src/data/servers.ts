@@ -7,7 +7,7 @@ export interface MonitoredServer {
 }
 
 /**
- * Daftar server yang bisa dipantau.
- * Kartu live dan allowlist proxy mengikuti daftar ini.
+ * Daftar server yang dapat dipantau.
+ * Kartu data terkini dan daftar izin proxy mengikuti daftar ini.
  */
 export const servers: readonly MonitoredServer[] = [];

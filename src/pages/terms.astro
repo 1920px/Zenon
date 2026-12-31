@@ -4,16 +4,16 @@ import LegalHeading from '../components/LegalHeading.astro';
 import { currentSiteEnv } from '../lib/env';
 const env = currentSiteEnv();
 ---
-<Legal title="Terms of Service" description="Layanan Premium, Pantauan, dan trial Zenon-5M, masa aktif, dan penggunaan yang wajar." path="/terms">
+<Legal title="Ketentuan Layanan" description="Layanan Premium, Pantauan, dan uji coba Zenon-5M, masa aktif, serta penggunaan yang wajar." path="/terms">
   <LegalHeading title="Layanan" />
-  <p>Zenon-5M adalah bot Discord untuk memantau pemain server FiveM. Layanan berbayarnya adalah Premium per server Discord, Pantauan per pengguna, dan trial Premium gratis 3 hari sekali untuk server Discord yang belum pernah Premium, tanpa Pantauan.</p>
-  <LegalHeading title="Masa aktif dan perpanjangan" />
-  <p>Premium berlaku 30 atau 90 hari per server Discord; Pantauan berlaku 15 hari per pengguna sesuai jumlah slot. Perpanjangan menumpuk: masa baru ditambahkan dari tanggal berakhir sekarang, sisa masa tidak hangus. Masa aktif habis, fitur kembali terkunci sampai diperpanjang. Tidak ada tagihan otomatis.</p>
-  <p>Pembelian dilakukan di dalam Discord lewat <code>/premium</code> dengan QRIS via Fansku; total persis tampil di QR sebelum membayar dan biaya pembayaran ditanggung pembeli.</p>
-  <LegalHeading title="Penggunaan yang wajar" />
-  <p>Gunakan Zenon-5M sesuai aturan Discord, aturan FiveM, dan aturan server FiveM masing-masing. Data pemain yang ditampilkan adalah data yang memang publik dari server FiveM. Penyalahgunaan layanan dapat membuat aksesmu dihentikan.</p>
-  <LegalHeading title="Ketersediaan layanan" />
-  <p>Kami berusaha menjaga bot tetap online dan datanya mutakhir, tetapi ketersediaan layanan dan data server FiveM tidak dijamin 100%. Gangguan pada Discord, FiveM, atau server yang dipantau dapat membuat data terlambat atau tidak tampil sementara.</p>
+  <p>Zenon-5M adalah bot Discord untuk memantau pemain server FiveM. Layanan yang tersedia meliputi Premium untuk setiap server Discord, Pantauan untuk setiap pengguna, dan uji coba Premium gratis selama 3 hari yang hanya tersedia satu kali untuk server Discord yang belum pernah menggunakan Premium, tanpa mencakup Pantauan.</p>
+  <LegalHeading title="Masa Aktif dan Perpanjangan" />
+  <p>Premium berlaku selama 30 atau 90 hari untuk setiap server Discord. Pantauan berlaku selama 15 hari untuk setiap pengguna sesuai dengan jumlah slot yang dibeli. Perpanjangan menambah masa aktif dari tanggal berakhir saat ini, sehingga sisa masa tidak hilang. Apabila masa aktif berakhir, fitur akan terkunci kembali hingga layanan diperpanjang. Tidak ada penagihan otomatis.</p>
+  <p>Pembelian dilakukan di Discord melalui <code>/premium</code> dengan pembayaran QRIS melalui Fansku. Jumlah yang harus dibayar ditampilkan secara tepat pada kode QR sebelum pembayaran dilakukan, dan biaya pembayaran ditanggung pembeli.</p>
+  <LegalHeading title="Penggunaan yang Wajar" />
+  <p>Gunakan Zenon-5M sesuai dengan aturan Discord, aturan FiveM, dan aturan setiap server FiveM. Data pemain yang ditampilkan merupakan data yang tersedia untuk publik dari server FiveM. Penyalahgunaan layanan dapat mengakibatkan penghentian akses kamu.</p>
+  <LegalHeading title="Ketersediaan Layanan" />
+  <p>Kami berupaya menjaga bot tetap online dan datanya tetap mutakhir. Namun, ketersediaan layanan dan data server FiveM tidak dijamin sepenuhnya. Gangguan pada Discord, FiveM, atau server yang dipantau dapat menyebabkan data terlambat ditampilkan atau untuk sementara tidak tersedia.</p>
   <LegalHeading title="Kontak" />
-  <p>Pertanyaan soal layanan ini bisa diajukan lewat <a href={env.supportInvite} target="_blank" rel="noopener noreferrer"><b>support server kami di Discord</b></a>.</p>
+  <p>Pertanyaan mengenai layanan ini dapat diajukan melalui <a href={env.supportInvite} target="_blank" rel="noopener noreferrer"><b>server support kami di Discord</b></a>.</p>
 </Legal>

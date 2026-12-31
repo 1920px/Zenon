@@ -1,6 +1,6 @@
 
 import { describe, expect, it } from 'vitest';
-import { EsterLizebeth, commands, prices } from '../src/data/site';
+import { EsterLizebeth, commands, faqs, features, prices } from '../src/data/site';
 import { servers } from '../src/data/servers';
 
 describe('fakta produk', () => {
@@ -16,6 +16,11 @@ describe('fakta produk', () => {
   it('signature terpakai sebagai identitas situs', () => {
     expect(EsterLizebeth.author).toBe('EsterLizebeth');
     expect(EsterLizebeth.siteUrl).toBe('https://zenon.my.id');
+  });
+  it('teks pengunjung berbahasa baku', () => {
+    const teks = [...commands.map((c) => c.desc), ...features.flatMap((f) => [f.title, f.body]), ...faqs.flatMap((f) => [f.q, f.a])].join(' ');
+    expect(teks).not.toMatch(/\b(trial|member|pagination|scroll|hangus|menumpuk|mengklaim|terkonfigurasi)\b/i);
+    expect(teks).toContain('kamu');
   });
   it('daftar server berbentuk array', () => {
     expect(servers).toEqual([]);

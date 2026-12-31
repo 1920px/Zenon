@@ -5,7 +5,7 @@ pemain server FiveM Indonesia. Premium untuk server Discord, Pantauan untuk
 pengguna sendiri. Halaman ini murni jualan: tanpa login dan tanpa dashboard.
 
 Stack: Astro (output statis) + TypeScript strict + Tailwind CSS, di-deploy ke
-Cloudflare Pages. JavaScript di browser hanya untuk kartu server live bila
+Cloudflare Pages. JavaScript di browser hanya untuk kartu data terkini server apabila
 daftar server sudah diisi. Proxy data CFX memakai Cloudflare Pages Function
 di `functions/api/cfx/[endpoint].ts`.
 
@@ -32,15 +32,15 @@ npm run build
 node scripts/check-osv.mjs
 ```
 
-Build produksi sengaja gagal dengan pesan jelas bila env invite wajib kosong,
-agar tombol Invite tidak mati diam-diam.
+Build produksi sengaja gagal dengan pesan jelas apabila env penambahan bot yang wajib diisi kosong,
+agar tombol penambahan bot tidak berhenti berfungsi tanpa keterangan.
 
 ## Environment
 
 | Nama | Wajib | Keterangan |
 |---|---|---|
 | `PUBLIC_DISCORD_CLIENT_ID` | Ya | Client ID aplikasi Discord untuk tombol Invite. |
-| `PUBLIC_DISCORD_SUPPORT_INVITE` | Ya | Link invite support server. |
+| `PUBLIC_DISCORD_SUPPORT_INVITE` | Ya | Tautan undangan server dukungan. |
 | `PUBLIC_CF_WEB_ANALYTICS_TOKEN` | Tidak | Token Cloudflare Web Analytics; kosong berarti analytics tidak dimuat. |
 | `VITE_DISCORD_CLIENT_ID` | Fallback | Nama lama produksi; dipakai bila nama baru kosong. |
 | `VITE_DISCORD_SUPPORT_INVITE` | Fallback | Nama lama produksi; dipakai bila nama baru kosong. |
@@ -48,7 +48,7 @@ agar tombol Invite tidak mati diam-diam.
 Nama baru diutamakan. Jangan commit `.env` asli; repo ini publik dan
 `.gitignore` menutup `.env*` kecuali `.env.example`.
 
-Izin invite Discord saat ini `68608`, satu konstanta di `src/data/site.ts`.
+Izin penambahan bot Discord saat ini `68608`, satu konstanta di `src/data/site.ts`.
 
 ## Deploy Cloudflare Pages
 
@@ -60,9 +60,9 @@ Izin invite Discord saat ini `68608`, satu konstanta di `src/data/site.ts`.
 
 ## Struktur
 
-- `src/data/site.ts` — satu sumber harga, perintah, fitur, FAQ, identitas situs.
+- `src/data/site.ts` — satu sumber harga, perintah, fitur, pertanyaan yang sering diajukan, dan identitas situs.
 - `src/data/servers.ts` — satu sumber daftar server yang bisa dipantau;
-  kartu live dan allowlist proxy mengikuti file ini.
+  kartu data terkini dan daftar izin proxy mengikuti file ini.
 - `src/components/` — komponen reusable satu bersama per jenis elemen:
   Button, InviteButton, Chip, SectionHeader, Card, EmbedExample, Nav,
   Footer, PriceCard, ServerCard, CommandRow, FaqItem, LegalHeading.

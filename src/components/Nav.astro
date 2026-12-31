@@ -1,6 +1,6 @@
 ---
 import InviteButton from './InviteButton.astro';
-const links = [['Fitur','/#fitur'],['Harga','/#harga'],['Server','/#server'],['Perintah','/#perintah'],['FAQ','/#faq']] as const;
+const links = [['Fitur','/#fitur'],['Harga','/#harga'],['Server','/#server'],['Perintah','/#perintah'],['Tanya Jawab','/#faq']] as const;
 ---
 <header class="wrap">
   <nav aria-label="Navigasi utama">
@@ -8,7 +8,7 @@ const links = [['Fitur','/#fitur'],['Harga','/#harga'],['Server','/#server'],['P
     <div class="menu">{links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
     <details class="mobile-menu">
       <summary aria-label="Buka menu">Menu</summary>
-      <nav aria-label="Menu HP">{links.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+      <nav aria-label="Menu seluler">{links.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
     </details>
     <InviteButton class="btn-nav" />
   </nav>

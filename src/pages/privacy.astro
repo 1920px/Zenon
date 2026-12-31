@@ -4,18 +4,18 @@ import LegalHeading from '../components/LegalHeading.astro';
 import { currentSiteEnv } from '../lib/env';
 const env = currentSiteEnv();
 ---
-<Legal title="Privacy Policy" description="Data yang diproses Zenon-5M, pembayaran Fansku, dan statistik pengunjung website." path="/privacy">
-  <LegalHeading title="Data yang diproses bot" />
-  <p>Zenon-5M memproses data seperlunya agar bot bisa bekerja: ID server Discord (guild), ID channel terkonfigurasi, dan ID pengguna Discord yang memakai perintah atau membeli layanan.</p>
-  <p>Data Pantauan: pemain yang kamu pantau dan status online/offline terakhirnya, agar notifikasi DM bisa dikirim.</p>
-  <p>Data order dan pembayaran Fansku seperlunya: produk yang dibeli, status pembayaran, dan masa aktif Premium atau Pantauan kamu.</p>
-  <p>Data pemain server FiveM yang memang publik, ditampilkan saat kamu menjalankan perintah cek pemain.</p>
-  <LegalHeading title="Untuk apa data dipakai" />
-  <p>Data di atas dipakai hanya untuk menjalankan layanan: menjawab perintah, mengirim notifikasi Pantauan, mengaktifkan masa Premium/Pantauan, dan mengirim pengingat masa aktif. Kami tidak menjual data kamu ke pihak lain.</p>
+<Legal title="Kebijakan Privasi" description="Data yang diproses Zenon-5M, pembayaran melalui Fansku, dan statistik pengunjung situs web." path="/privacy">
+  <LegalHeading title="Data yang Diproses Bot" />
+  <p>Zenon-5M memproses data yang diperlukan agar bot dapat bekerja, yaitu ID server Discord (guild), ID channel yang sudah diatur, dan ID pengguna Discord yang menggunakan perintah atau membeli layanan.</p>
+  <p>Data Pantauan meliputi pemain yang kamu pantau beserta status terakhirnya, yaitu online atau offline, agar notifikasi DM dapat dikirim.</p>
+  <p>Data pesanan dan pembayaran melalui Fansku yang diperlukan meliputi layanan yang dibeli, status pembayaran, dan masa aktif Premium atau Pantauan kamu.</p>
+  <p>Data pemain server FiveM yang tersedia untuk publik ditampilkan ketika kamu menjalankan perintah pemeriksaan pemain.</p>
+  <LegalHeading title="Tujuan Penggunaan Data" />
+  <p>Data tersebut hanya digunakan untuk menjalankan layanan, yaitu menjawab perintah, mengirim notifikasi Pantauan, mengaktifkan masa Premium atau Pantauan, dan mengirim pengingat masa aktif. Kami tidak menjual data kamu kepada pihak lain.</p>
   <LegalHeading title="Pembayaran" />
-  <p>Pembayaran QRIS diproses melalui Fansku. Zenon-5M menerima status pembayaran dari Fansku untuk mengaktifkan layananmu; detail pembayaranmu mengikuti kebijakan Fansku dan penyedia pembayaran yang kamu pakai.</p>
-  <LegalHeading title="Statistik pengunjung website" />
-  <p>Website ini memakai Cloudflare Web Analytics, statistik pengunjung ringan dari Cloudflare, untuk melihat jumlah kunjungan halaman secara umum.</p>
+  <p>Pembayaran QRIS diproses melalui Fansku. Zenon-5M menerima status pembayaran dari Fansku untuk mengaktifkan layanan kamu. Rincian pembayaran kamu tunduk pada kebijakan Fansku dan penyedia pembayaran yang kamu gunakan.</p>
+  <LegalHeading title="Statistik Pengunjung Situs Web" />
+  <p>Situs web ini menggunakan Cloudflare Web Analytics, yaitu layanan statistik pengunjung dari Cloudflare, untuk mengetahui jumlah kunjungan halaman secara umum.</p>
   <LegalHeading title="Kontak" />
-  <p>Pertanyaan soal data kamu bisa diajukan lewat <a href={env.supportInvite} target="_blank" rel="noopener noreferrer"><b>support server kami di Discord</b></a>.</p>
+  <p>Pertanyaan mengenai data kamu dapat diajukan melalui <a href={env.supportInvite} target="_blank" rel="noopener noreferrer"><b>server support kami di Discord</b></a>.</p>
 </Legal>

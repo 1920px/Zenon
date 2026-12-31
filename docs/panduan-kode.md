@@ -8,7 +8,7 @@ sesuai `engines` Astro.
 ## Pilihan non-obvious dan sumbernya
 
 - **Output statis + JavaScript seminimal mungkin.** Astro dirancang untuk
-  website konten dan secara bawaan tidak mengirim JavaScript kecuali bagian
+  situs web konten dan secara bawaan tidak mengirim JavaScript kecuali bagian
   yang interaktif. Sumber: https://docs.astro.build/en/concepts/why-astro/
 - **Tailwind lewat plugin Vite resmi** (`@tailwindcss/vite`) dan
   `@import "tailwindcss"` di CSS global, sesuai cara Tailwind v4.
@@ -26,7 +26,7 @@ sesuai `engines` Astro.
   https://developers.cloudflare.com/pages/functions/api-reference/
 - **Sitemap integrasi resmi Astro** `@astrojs/sitemap` dengan `site` terisi.
   Sumber: https://docs.astro.build/en/guides/integrations-guide/sitemap/
-- **FAQ memakai `<details>` native**, menu HP juga, agar tidak perlu
+- **Bagian pertanyaan yang sering diajukan menggunakan `<details>` native**, demikian pula menu seluler, agar tidak perlu
   JavaScript untuk interaksi dasar. Sumber:
   https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details
 - **AbortSignal.timeout** untuk batas waktu fetch proxy dan client.
