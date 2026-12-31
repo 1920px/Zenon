@@ -4,6 +4,7 @@ export const EsterLizebeth = {
   siteName: 'Zenon-5M',
   siteUrl: 'https://zenon.my.id',
   legalUpdated: '31 Desember 2026',
+  releaseYear: '2026',
 } as const;
 
 export const DISCORD_PERMISSIONS = '68608';
