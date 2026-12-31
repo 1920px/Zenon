@@ -17,7 +17,7 @@ describe('fakta produk', () => {
     expect(EsterLizebeth.author).toBe('EsterLizebeth');
     expect(EsterLizebeth.siteUrl).toBe('https://zenon.my.id');
   });
-  it('daftar server belum diisi data basi', () => {
+  it('daftar server berbentuk array', () => {
     expect(servers).toEqual([]);
   });
 });

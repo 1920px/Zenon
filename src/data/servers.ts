@@ -7,8 +7,7 @@ export interface MonitoredServer {
 }
 
 /**
- * Daftar server final menunggu diberikan pemilik.
- * Sengaja kosong: daftar lama sudah basi dan tidak boleh dipakai.
- * Isi array ini saja; kartu live dan allowlist proxy mengikuti daftar ini.
+ * Daftar server yang bisa dipantau.
+ * Kartu live dan allowlist proxy mengikuti daftar ini.
  */
 export const servers: readonly MonitoredServer[] = [];

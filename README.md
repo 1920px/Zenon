@@ -61,9 +61,8 @@ Izin invite Discord saat ini `68608`, satu konstanta di `src/data/site.ts`.
 ## Struktur
 
 - `src/data/site.ts` — satu sumber harga, perintah, fitur, FAQ, identitas situs.
-- `src/data/servers.ts` — satu sumber daftar server yang bisa dipantau.
-  Saat ini sengaja kosong menunggu daftar final + endpoint CFX dari pemilik;
-  kartu live dan allowlist proxy mengikuti file ini. Isi array-nya saja.
+- `src/data/servers.ts` — satu sumber daftar server yang bisa dipantau;
+  kartu live dan allowlist proxy mengikuti file ini.
 - `src/components/` — komponen reusable satu bersama per jenis elemen:
   Button, InviteButton, Chip, SectionHeader, Card, EmbedExample, Nav,
   Footer, PriceCard, ServerCard, CommandRow, FaqItem, LegalHeading.
@@ -81,9 +80,3 @@ di `src/data/site.ts`. Konstanta itu benar-benar terpakai: layout memakainya
 untuk meta author, nama situs, URL kanonis, dan tanggal legal. Signature ini
 sengaja tidak ditampilkan jelas ke pengunjung halaman.
 
-## Catatan rilis
-
-- Versi paket `0.1.0` selama rebuild; rilis `1.0.0` menunggu keputusan pemilik.
-- Di ending, setelah rilis disetujui, repo diganti nama menjadi `Zenon`
-  dan tetap publik. Setelah rename: update remote lokal, referensi README,
-  lalu verifikasi koneksi git Cloudflare Pages tetap deploy.

@@ -32,11 +32,3 @@ sesuai `engines` Astro.
 - **AbortSignal.timeout** untuk batas waktu fetch proxy dan client.
   Sumber: https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static
 
-## Aturan proyek
-
-- Komponen reusable satu bersama per jenis elemen di `src/components/`.
-- Harga, perintah, fitur, FAQ satu sumber di `src/data/site.ts`;
-  daftar server satu sumber di `src/data/servers.ts`.
-- Signature `EsterLizebeth` adalah konstanta identitas di `src/data/site.ts`,
-  dipakai layout untuk meta author dan nama situs, dikunci test.
-- Tidak ada secret di repo publik; `.env*` diabaikan kecuali `.env.example`.
