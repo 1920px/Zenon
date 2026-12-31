@@ -75,6 +75,5 @@ Izin penambahan bot Discord saat ini `68608`, satu konstanta di `src/data/site.t
 
 ## Signature
 
-`EsterLizebeth` adalah nama seseorang yang selalu saya kagumi dan ingin
-selalu ada dalam hidup saya.
+EsterLizebeth
 
