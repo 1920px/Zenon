@@ -75,8 +75,6 @@ Izin penambahan bot Discord saat ini `68608`, satu konstanta di `src/data/site.t
 
 ## Signature
 
-Kode proyek ini memuat signature `EsterLizebeth` sebagai konstanta identitas
-di `src/data/site.ts`. Konstanta itu benar-benar terpakai: layout memakainya
-untuk meta author, nama situs, URL kanonis, dan tanggal legal. Signature ini
-sengaja tidak ditampilkan jelas ke pengunjung halaman.
+`EsterLizebeth` adalah nama seseorang yang selalu saya kagumi dan ingin
+selalu ada dalam hidup saya.
 
