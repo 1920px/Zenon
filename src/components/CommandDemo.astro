@@ -1,12 +1,12 @@
 ---
 const players = [
-  ['RakaPratama', 'Slot 12'],
-  ['NadiaRP', 'Slot 47'],
-  ['BimoSantoso', 'Slot 83'],
-  ['SariWulandari', 'Slot 105'],
+  ['Pemain 1', 'Slot 12'],
+  ['Pemain 2', 'Slot 47'],
+  ['Pemain 3', 'Slot 83'],
+  ['Pemain 4', 'Slot 105'],
 ] as const;
 ---
-<div class="demo" id="demo" role="img" aria-label="Demo animasi: pengguna menjalankan perintah /player di Discord, Zenon-5M membalas daftar pemain online, lalu notifikasi DM Pantauan masuk saat pemain pantauan online. Nama pemain fiktif, contoh tampilan.">
+<div class="demo" id="demo" role="img" aria-label="Demo animasi: pengguna menjalankan perintah /player di Discord, Zenon-5M membalas daftar pemain online, lalu notifikasi DM Pantauan masuk saat pemain pantauan online. Nama generik, contoh tampilan.">
   <div class="demo-bar">
     <span class="hash" aria-hidden="true">#</span><b>cek-pemain</b>
     <span class="lbl">Contoh tampilan</span>
@@ -22,19 +22,19 @@ const players = [
   </div>
   <div class="stage">
     <div class="msg context">
-      <div class="ava member" aria-hidden="true">N</div>
-      <div><span class="who">NadiaRP</span><span class="when">hari ini</span><br /><span class="context-text">Ada yang lagi online di server?</span></div>
+      <div class="ava member" aria-hidden="true">U1</div>
+      <div><span class="who">User 1</span><span class="when">hari ini</span><br /><span class="context-text">Ada yang lagi online di server?</span></div>
     </div>
     <div class="msg context">
-      <div class="ava member2" aria-hidden="true">B</div>
-      <div><span class="who">BimoSantoso</span><span class="when">hari ini</span><br /><span class="context-text">Cek pakai Zenon aja, bentar.</span></div>
+      <div class="ava member2" aria-hidden="true">U2</div>
+      <div><span class="who">User 2</span><span class="when">hari ini</span><br /><span class="context-text">Cek pakai Zenon aja, bentar.</span></div>
     </div>
     <div class="msg" id="userMsg">
       <div class="ava user" aria-hidden="true">K</div>
       <div><span class="who">kamu</span><span class="when">hari ini</span><br /><span class="cmdtext">/player</span></div>
     </div>
     <div class="result-slot">
-    <div class="skeleton" aria-hidden="true"><span class="sk-title"></span><span class="sk-row"></span><span class="sk-row"></span><span class="sk-row"></span><span class="sk-row"></span></div>
+    <div class="slot-empty" aria-hidden="true">Hasil <code>/player</code> akan muncul di sini</div>
     <div class="typing" id="typing">
       <div class="ava bot" aria-hidden="true">Z</div>
       <span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -49,10 +49,10 @@ const players = [
     </div>
     </div>
     <div class="dm-slot">
-    <div class="dm-ghost" aria-hidden="true"><span class="ghost-ava"></span><span class="ghost-lines"><i></i><i></i></span></div>
+    <div class="slot-empty dm-empty" aria-hidden="true">Notifikasi DM Pantauan akan muncul di sini</div>
     <div class="dm" id="dm">
       <div class="ava" aria-hidden="true">Z</div>
-      <div><b>Zenon-5M · Pantauan</b><p><b>RakaPratama</b> baru saja online di Server Contoh RP.</p></div>
+      <div><b>Zenon-5M · Pantauan</b><p><b>Pemain 1</b> baru saja online di Server Contoh RP.</p></div>
     </div>
     </div>
   </div>
@@ -63,7 +63,7 @@ const players = [
     <span class="cursor"></span>
     <span class="send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg></span>
   </div>
-  <p class="demo-cap">Cara kerjanya: ketik <code>/player</code> di Discord, Zenon-5M membalas daftar pemain yang sedang online, dan Pantauan mengirim notifikasi DM saat pemain pantauanmu online. Nama pemain fiktif, contoh tampilan.</p>
+  <p class="demo-cap">Cara kerjanya: ketik <code>/player</code> di Discord, Zenon-5M membalas daftar pemain yang sedang online, dan Pantauan mengirim notifikasi DM saat pemain pantauanmu online. Nama generik, contoh tampilan.</p>
 </div>
 
 <script>
