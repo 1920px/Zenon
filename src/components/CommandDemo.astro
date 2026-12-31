@@ -1,0 +1,133 @@
+---
+const players = [
+  ['RakaPratama', 'Slot 12'],
+  ['NadiaRP', 'Slot 47'],
+  ['BimoSantoso', 'Slot 83'],
+  ['SariWulandari', 'Slot 105'],
+] as const;
+---
+<div class="demo" id="demo" role="img" aria-label="Demo animasi: pengguna menjalankan perintah /player di Discord, Zenon-5M membalas daftar pemain online, lalu notifikasi DM Pantauan masuk saat pemain pantauan online. Nama pemain fiktif, contoh tampilan.">
+  <div class="demo-bar">
+    <span class="hash" aria-hidden="true">#</span><b>cek-pemain</b>
+    <span class="lbl">Contoh tampilan</span>
+    <button class="pause-btn" id="pauseBtn" type="button" aria-label="Jeda demo animasi">
+      <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+      <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M7 4.5v15l13-7.5z"/></svg>
+    </button>
+  </div>
+  <div class="demo-steps" aria-hidden="true">
+    <span class="demo-step" data-step="1"><i>1</i>Ketik /player</span>
+    <span class="demo-step" data-step="2"><i>2</i>Lihat pemain online</span>
+    <span class="demo-step" data-step="3"><i>3</i>Notifikasi DM Pantauan</span>
+  </div>
+  <div class="stage">
+    <div class="msg" id="userMsg">
+      <div class="ava user" aria-hidden="true">K</div>
+      <div><span class="who">kamu</span><span class="when">hari ini</span><br /><span class="cmdtext">/player</span></div>
+    </div>
+    <div class="typing" id="typing">
+      <div class="ava bot" aria-hidden="true">Z</div>
+      <span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Zenon-5M sedang mengetik…</span>
+    </div>
+    <div class="result" id="result">
+      <h3>Pemain online di Server Contoh RP</h3>
+      <p class="rsub">4 pemain sedang online · diperbarui baru saja</p>
+      {players.map(([name, slot]) => (
+        <div class="prow"><span class="pname"><span class="dot" aria-hidden="true"></span>{name}</span><span class="slot">{slot}</span></div>
+      ))}
+    </div>
+    <div class="dm" id="dm">
+      <div class="ava" aria-hidden="true">Z</div>
+      <div><b>Zenon-5M · Pantauan</b><p><b>RakaPratama</b> baru saja online di Server Contoh RP.</p></div>
+    </div>
+  </div>
+  <div class="inputbar" aria-hidden="true">
+    <span class="plus">+</span>
+    <span class="placeholder" id="placeholder">Kirim pesan ke #cek-pemain</span>
+    <span class="typed" id="typed"></span>
+    <span class="cursor"></span>
+    <span class="send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg></span>
+  </div>
+  <p class="demo-cap">Cara kerjanya: ketik <code>/player</code> di Discord, Zenon-5M membalas daftar pemain yang sedang online, dan Pantauan mengirim notifikasi DM saat pemain pantauanmu online. Nama pemain fiktif, contoh tampilan.</p>
+</div>
+
+<script>
+  const typed = document.getElementById('typed');
+  const ph = document.getElementById('placeholder');
+  const userMsg = document.getElementById('userMsg');
+  const typing = document.getElementById('typing');
+  const result = document.getElementById('result');
+  const dm = document.getElementById('dm');
+  const steps = document.querySelectorAll('.demo-step');
+  const btn = document.getElementById('pauseBtn');
+  const pauseIcon = document.getElementById('pauseIcon');
+  const playIcon = document.getElementById('playIcon');
+  const demo = document.getElementById('demo');
+  const CMD = '/player';
+  let timers: ReturnType<typeof setTimeout>[] = [];
+  let paused = false;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setStep(n: number) {
+    steps.forEach((el) => el.classList.toggle('on', Number((el as HTMLElement).dataset.step) === n));
+  }
+  function clearAll() { timers.forEach(clearTimeout); timers = []; }
+  function at(ms: number, fn: () => void) { timers.push(setTimeout(fn, ms)); }
+  function reset() {
+    if (typed) typed.textContent = '';
+    if (ph) ph.style.display = '';
+    userMsg?.classList.remove('show');
+    typing?.classList.remove('show');
+    result?.classList.remove('show');
+    dm?.classList.remove('show');
+    setStep(1);
+  }
+  function finalState() {
+    reset();
+    if (ph) ph.style.display = 'none';
+    if (typed) typed.textContent = CMD;
+    userMsg?.classList.add('show');
+    result?.classList.add('show');
+    dm?.classList.add('show');
+    setStep(3);
+  }
+  function play() {
+    clearAll();
+    reset();
+    CMD.split('').forEach((ch, i) => at(500 + i * 110, () => {
+      if (ph) ph.style.display = 'none';
+      if (typed) typed.textContent += ch;
+    }));
+    at(1700, () => {
+      if (typed) typed.textContent = '';
+      if (ph) ph.style.display = '';
+      userMsg?.classList.add('show');
+    });
+    at(2150, () => typing?.classList.add('show'));
+    at(3300, () => { typing?.classList.remove('show'); result?.classList.add('show'); setStep(2); });
+    at(5600, () => { dm?.classList.add('show'); setStep(3); });
+    at(9200, () => { if (!paused) play(); });
+  }
+
+  if (reduced) {
+    finalState();
+    if (btn) btn.style.display = 'none';
+  } else if (demo) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting && !paused) play();
+        else clearAll();
+      });
+    }, { threshold: 0.25 });
+    io.observe(demo);
+    btn?.addEventListener('click', () => {
+      paused = !paused;
+      if (pauseIcon) pauseIcon.style.display = paused ? 'none' : '';
+      if (playIcon) playIcon.style.display = paused ? '' : 'none';
+      btn.setAttribute('aria-label', paused ? 'Putar demo animasi' : 'Jeda demo animasi');
+      if (paused) clearAll();
+      else play();
+    });
+  }
+</script>

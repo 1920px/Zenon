@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Chip from '../components/Chip.astro';
 import { EsterLizebeth } from '../data/site';
 interface Props { title: string; description: string; path: string }
 const { title, description, path } = Astro.props;
@@ -8,10 +7,8 @@ const { title, description, path } = Astro.props;
 <Base title={`${title} — Zenon-5M`} description={description} path={path}>
   <section class="legal-wrap"><div class="legal">
     <p><a class="back" href="/">← Kembali ke beranda</a></p>
-    <Chip>Informasi Hukum</Chip>
     <h1>{title}</h1>
     <p class="updated">Terakhir diperbarui: {EsterLizebeth.legalUpdated}</p>
     <slot />
   </div></section>
 </Base>
-

@@ -31,6 +31,8 @@ const env = currentSiteEnv();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <noscript><style>.js .reveal{opacity:1;transform:none}</style></noscript>
     {env.analyticsToken && (
       <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: env.analyticsToken })}></script>
     )}
@@ -39,5 +41,16 @@ const env = currentSiteEnv();
     <Nav />
     <main><slot /></main>
     <Footer />
+    <script>
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    </script>
   </body>
 </html>

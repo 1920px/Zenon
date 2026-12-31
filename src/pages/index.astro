@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
-import Chip from '../components/Chip.astro';
-import EmbedExample from '../components/EmbedExample.astro';
+import CommandDemo from '../components/CommandDemo.astro';
 import InviteButton from '../components/InviteButton.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import Card from '../components/Card.astro';
@@ -18,39 +17,39 @@ const [premium30, premium90] = prices.premium;
 const [pantauan2, pantauan5] = prices.pantauan;
 ---
 <Base title="Zenon-5M — Bot Discord Pemantau Pemain FiveM" description="Cek pemain FiveM yang online langsung dari Discord. Premium mulai Rp24.999 per 30 hari, uji coba gratis 3 hari, Pantauan mulai Rp9.999.">
-  <section class="wrap hero">
+  <div class="hero"><div class="wrap"><div class="hero-grid">
     <div>
-      <Chip>Bot Discord untuk komunitas FiveM Indonesia</Chip>
       <h1>Cek siapa yang <span class="hl">online</span> di server FiveM, langsung dari Discord.</h1>
       <p class="sub">Zenon-5M membantu admin dan anggota server Discord kamu cek daftar pemain yang online, cari pemain berdasarkan nama atau Slot ID, dan terima notifikasi DM saat pemain yang dipantau online atau offline.</p>
       <div class="cta">
         <InviteButton />
         <InviteButton variant="secondary">Coba Gratis 3 Hari</InviteButton>
       </div>
-      <p class="note"><b>Premium mulai {premium30.label}/{premium30.days} hari</b> · Uji coba tersedia satu kali untuk server Discord yang belum pernah menggunakan Premium · Pembayaran QRIS melalui Fansku di Discord</p>
+      <p class="note"><b>Premium {premium30.label}/{premium30.days} hari</b> · <b>Pantauan mulai {pantauan2.label}/{pantauan2.days} hari</b> · Uji coba Premium 3 hari</p>
+      <p class="note">Caranya: invite dulu, lalu admin aktifkan uji coba lewat <code>/premium</code>. Uji coba tidak termasuk Pantauan dan tidak ada penagihan otomatis.</p>
     </div>
-    <EmbedExample />
-  </section>
+    <CommandDemo />
+  </div></div></div>
 
-  <section class="block alt" id="fitur"><div class="wrap">
-    <SectionHeader eyebrow="Fitur" title="Pantau server tanpa ribet, langsung dari Discord." body="Semua lewat perintah slash di channel yang kamu tentukan, tidak perlu membuka panel lain." />
+  <section class="block" id="fitur"><div class="wrap">
+    <SectionHeader title="Admin tidak perlu lagi ditanya siapa yang online." body="Semua lewat perintah slash di channel yang kamu tentukan, tidak perlu membuka panel lain." />
     <div class="grid3">
-      {features.map((f) => <Card><div class="ico" aria-hidden="true">{f.icon}</div><h3>{f.title}</h3><p>{f.body}</p></Card>)}
+      {features.map((f, i) => <Card icon={f.icon} title={f.title} body={f.body} delay={i * 0.07} />)}
     </div>
   </div></section>
 
-  <section class="block"><div class="wrap">
-    <SectionHeader eyebrow="Cara Kerja" title="Tiga langkah untuk memulai." body="Dari invite sampai anggota bisa cek pemain, semuanya tetap di Discord." />
+  <section class="block alt"><div class="wrap">
+    <SectionHeader title="Invite, /premium, /channel — selesai di Discord." body="Dari invite sampai anggota bisa cek pemain, semuanya tetap di Discord." />
     <div class="grid3">
-      <article class="step"><div class="num">1</div><h3>Invite Zenon-5M</h3><p>Tambahkan Zenon-5M ke server Discord kamu lewat tombol Invite di halaman ini.</p></article>
-      <article class="step"><div class="num">2</div><h3>Aktifkan uji coba atau berlangganan</h3><p>Admin membuka <code>/premium</code> untuk mengaktifkan uji coba gratis selama 3 hari atau membeli Premium dengan pembayaran QRIS melalui Fansku.</p></article>
-      <article class="step"><div class="num">3</div><h3>Tentukan channel</h3><p>Admin menjalankan <code>/channel</code> pada channel tujuan. Setelah channel ditetapkan, anggota dapat menggunakan <code>/player</code> dan perintah lainnya.</p></article>
+      <article class="how-step reveal"><div class="num">1</div><h3>Invite Zenon-5M</h3><p>Tambahkan Zenon-5M ke server Discord kamu lewat tombol Invite di halaman ini.</p></article>
+      <article class="how-step reveal" style="--d:.08s"><div class="num">2</div><h3>Aktifkan uji coba atau berlangganan</h3><p>Admin membuka <code>/premium</code> untuk mengaktifkan uji coba gratis selama 3 hari atau membeli Premium dengan pembayaran QRIS melalui Fansku.</p></article>
+      <article class="how-step reveal" style="--d:.16s"><div class="num">3</div><h3>Tentukan channel</h3><p>Admin menjalankan <code>/channel</code> pada channel tujuan. Setelah channel ditetapkan, anggota dapat menggunakan <code>/player</code> dan perintah lainnya.</p></article>
     </div>
-    <div class="jalur"><div><b>Layanan untuk pemain: Pantauan.</b><p>Beli slot Pantauan melalui <code>/premium</code>, tambahkan pemain dengan <code>/pantau</code>, kemudian terima notifikasi DM ketika pemain tersebut online atau offline.</p></div><Button href="#harga" variant="secondary">Lihat Harga Pantauan</Button></div>
+    <div class="jalur reveal"><div><b>Untuk pemain pribadi: Pantauan.</b><p>Beli slot Pantauan melalui <code>/premium</code>, tambahkan pemain dengan <code>/pantau</code>, kemudian terima notifikasi DM ketika pemain tersebut online atau offline.</p></div><Button href="#harga" variant="secondary">Lihat Harga Pantauan</Button></div>
   </div></section>
 
-  <section class="pricing" id="harga"><div class="wrap">
-    <SectionHeader title="Harga yang jelas sejak awal." body="Premium untuk server Discord kamu, Pantauan untuk kamu sendiri. Pembelian dilakukan langsung di Discord lewat perintah /premium." />
+  <section class="block" id="harga"><div class="wrap">
+    <SectionHeader center title="Satu harga untuk satu server Discord." body="Premium untuk server Discord kamu, Pantauan untuk kamu sendiri. Pembelian dilakukan langsung di Discord lewat perintah /premium." />
     <div class="cards">
       <PriceCard tag="Premium" title="Untuk server Discord kamu" body="Seluruh anggota dapat memeriksa pemain yang online pada channel yang kamu tentukan." main>
         <div class="price-row"><span class="price">{premium30.label}</span><span class="per">/ {premium30.days} hari</span></div>
@@ -62,10 +61,11 @@ const [pantauan2, pantauan5] = prices.pantauan;
           <li>Perpanjangan menambah masa aktif dari tanggal berakhir saat ini, sisa masa tidak hilang</li>
         </ul>
       </PriceCard>
-      <PriceCard tag="Pantauan" title="Untuk kamu sendiri" body="Terima notifikasi DM ketika pemain yang kamu pantau online atau offline." altTag>
+      <PriceCard tag="Pantauan" title="Untuk kamu sendiri" body="Terima notifikasi DM ketika pemain yang kamu pantau online atau offline." altTag delay={0.08}>
         <div class="price-row"><span class="price">{pantauan2.label}</span><span class="per">/ {pantauan2.slots} slot · {pantauan2.days} hari</span></div>
         <p class="alt-price">atau {pantauan5.label} / {pantauan5.slots} slot · {pantauan5.days} hari</p>
         <ul class="feat">
+          <li>1 slot = 1 pemain yang kamu pantau</li>
           <li><code>/pantau</code> — pantau pemain pada berbagai server yang didukung</li>
           <li>Notifikasi DM saat pemain online dan offline</li>
           <li>Layanan terpisah untuk setiap pengguna, bukan untuk server Discord</li>
@@ -73,40 +73,42 @@ const [pantauan2, pantauan5] = prices.pantauan;
         </ul>
       </PriceCard>
     </div>
-    <div class="trial"><div><b>Mulai dengan uji coba gratis selama 3 hari.</b><p>Uji coba Premium tersedia satu kali untuk server Discord yang belum pernah menggunakan Premium, mencakup seluruh fitur Premium kecuali Pantauan, tanpa penagihan otomatis.</p></div><InviteButton variant="secondary">Coba Gratis 3 Hari</InviteButton></div>
+    <div class="trial reveal"><div><b>Mulai dengan uji coba gratis selama 3 hari.</b><p>Uji coba Premium tersedia satu kali untuk server Discord yang belum pernah menggunakan Premium, mencakup seluruh fitur Premium kecuali Pantauan, tanpa penagihan otomatis.</p></div><InviteButton variant="secondary">Coba Gratis 3 Hari</InviteButton></div>
+    <div class="pay-flow reveal" aria-label="Alur pembayaran"><code>/premium</code><span class="arrow" aria-hidden="true">→</span><span>Pilih paket</span><span class="arrow" aria-hidden="true">→</span><span>Bayar QRIS</span><span class="arrow" aria-hidden="true">→</span><span>Layanan aktif</span></div>
     <p class="pay-note">Pembayaran QRIS melalui Fansku dilakukan di Discord melalui <b>/premium</b>. Jumlah yang harus dibayar ditampilkan secara tepat pada kode QR sebelum pembayaran, dan biaya pembayaran ditanggung pembeli. Apabila masa aktif berakhir, fitur akan terkunci kembali hingga layanan diperpanjang.</p>
   </div></section>
 
-  <section class="block" id="server"><div class="wrap">
-    <SectionHeader eyebrow="Server" title="Server yang dapat dipantau." body={servers.length ? 'Data jumlah pemain diperbarui secara berkala dari server FiveM yang didukung.' : 'Daftar server yang dapat dipantau akan segera tersedia. Kamu dapat mengajukan penambahan server melalui server support.'} />
+  <section class="block alt" id="server"><div class="wrap">
+    <SectionHeader title="Server yang dapat dipantau." body={servers.length ? 'Data jumlah pemain diperbarui secara berkala dari server FiveM yang didukung.' : 'Daftar server yang dapat dipantau sedang disiapkan. Tanyakan server kamu di server support sebelum berlangganan.'} />
     {servers.length > 0 ? (
       <div class="grid3">{servers.map((server) => <ServerCard server={server} />)}</div>
     ) : (
       <div class="grid2">
-        <article class="server-card"><h3>Daftar server akan segera tersedia</h3><p class="live-note">Daftar akan ditampilkan setelah server selesai ditambahkan.</p><p class="cmd-desc">Setelah daftar tersedia, kartu berisi data terkini dari setiap server yang didukung akan ditampilkan pada bagian ini.</p></article>
-        <article class="request-card"><h3>Server kamu belum tercantum?</h3><p>Ajukan penambahan server FiveM kamu ke daftar pemantauan Zenon-5M melalui server support kami.</p><Button href={env.supportInvite} variant="secondary" external>Ajukan Penambahan Server</Button></article>
+        <article class="server-card reveal"><h3>Daftar server sedang disiapkan</h3><p class="live-note">Daftar akan ditampilkan setelah server selesai ditambahkan.</p><p class="cmd-desc">Setelah daftar tersedia, kartu berisi data terkini dari setiap server yang didukung akan ditampilkan pada bagian ini.</p></article>
+        <article class="request-card reveal" style="--d:.08s"><h3>Server kamu belum tercantum?</h3><p>Tanyakan atau ajukan penambahan server FiveM kamu ke daftar pemantauan Zenon-5M melalui server support kami.</p><Button href={env.supportInvite} variant="secondary" external>Ajukan Penambahan Server</Button></article>
       </div>
     )}
     {servers.length > 0 && (
-      <div class="jalur"><div><b>Server kamu belum tercantum?</b><p>Ajukan penambahan server FiveM kamu melalui server support kami.</p></div><Button href={env.supportInvite} variant="secondary" external>Ajukan Penambahan Server</Button></div>
+      <div class="jalur reveal"><div><b>Server kamu belum tercantum?</b><p>Ajukan penambahan server FiveM kamu melalui server support kami.</p></div><Button href={env.supportInvite} variant="secondary" external>Ajukan Penambahan Server</Button></div>
     )}
   </div></section>
 
-  <section class="block alt" id="perintah"><div class="wrap">
-    <SectionHeader eyebrow="Perintah" title="Sembilan perintah, bahasa Indonesia." body="Label di kanan menunjukkan akses yang dibutuhkan untuk setiap perintah." />
-    <div class="cmd-table">{commands.map((c) => <CommandRow name={c.name} desc={c.desc} access={c.access} />)}</div>
+  <section class="block" id="perintah"><div class="wrap">
+    <SectionHeader title="Perintah yang dipakai anggota setiap hari." body="Label di kanan menunjukkan akses yang dibutuhkan untuk setiap perintah." />
+    <div class="cmd-table reveal">{commands.map((c) => <CommandRow name={c.name} desc={c.desc} access={c.access} />)}</div>
     <p class="pay-note">Tanpa Premium, perintah yang dapat digunakan hanya <b>/bantuan</b> dan <b>/premium</b>. Fitur cek pemain tersedia pada server Discord dengan Premium aktif, sedangkan Pantauan merupakan layanan terpisah untuk setiap pengguna.</p>
   </div></section>
 
-  <section class="block" id="faq"><div class="wrap">
-    <SectionHeader eyebrow="Pertanyaan yang Sering Diajukan" title="Pertanyaan yang sering diajukan." body="Jawaban singkat sebelum kamu invite. Pertanyaan lain bisa kamu tanyakan di server support." />
-    <div class="faq-list">{faqs.map((f) => <FaqItem q={f.q} a={f.a} />)}</div>
+  <section class="block alt" id="faq"><div class="wrap">
+    <SectionHeader title="Sebelum kamu invite." body="Jawaban singkat untuk pertanyaan yang paling sering diajukan. Pertanyaan lain bisa kamu tanyakan di server support." />
+    <div class="faq-list reveal">{faqs.map((f) => <FaqItem q={f.q} a={f.a} />)}</div>
   </div></section>
 
-  <section class="block alt"><div class="wrap">
-    <div class="trial">
-      <div><b>Pantau pemain langsung dari server Discord kamu.</b><p>Invite Zenon-5M, aktifkan uji coba gratis 3 hari, lalu tentukan channel-nya. Kalau ingin lanjut, Premium mulai {premium30.label} per {premium30.days} hari.</p></div>
-      <div class="cta"><InviteButton variant="secondary" /><InviteButton>Coba Gratis 3 Hari</InviteButton></div>
+  <section class="block"><div class="wrap">
+    <div class="cta-final reveal">
+      <h2>Pantau pemain langsung dari server Discord kamu.</h2>
+      <p>Invite Zenon-5M, aktifkan uji coba gratis 3 hari lewat /premium, lalu tentukan channel-nya. Kalau ingin lanjut, Premium mulai {premium30.label} per {premium30.days} hari.</p>
+      <div class="cta"><InviteButton /><InviteButton variant="secondary">Coba Gratis 3 Hari</InviteButton></div>
     </div>
   </div></section>
 
@@ -135,7 +137,7 @@ const [pantauan2, pantauan5] = prices.pantauan;
               if (count) count.textContent = String(data.players);
               if (countOf) countOf.textContent = `/ ${data.maxPlayers} pemain online`;
               if (bar instanceof HTMLElement) bar.style.width = `${capacityPercent(data)}%`;
-              if (status) { status.textContent = '● Online'; status.classList.add('on'); }
+              if (status) { status.textContent = 'Online'; status.classList.add('on'); }
               if (note) note.textContent = 'Data terkini dari server FiveM.';
             } catch {
               if (status) { status.textContent = 'Data belum tersedia'; status.classList.remove('on'); }
@@ -151,4 +153,3 @@ const [pantauan2, pantauan5] = prices.pantauan;
     </script>
   )}
 </Base>
-<style>.faq-list{display:grid;gap:16px;max-width:860px;margin:0 auto}</style>

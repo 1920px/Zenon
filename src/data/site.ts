@@ -27,19 +27,19 @@ export const commands = [
   { name: '/pantau', desc: 'Pantau pemain dan terima notifikasi DM ketika pemain online atau offline.', access: 'Pantauan' },
   { name: '/hapus-pantau', desc: 'Berhenti memantau pemain.', access: 'Pantauan' },
   { name: '/daftar-pantau', desc: 'Lihat daftar pemain yang sedang kamu pantau.', access: 'Pantauan' },
-  { name: '/bantuan', desc: 'Lihat panduan dan daftar perintah Zenon-5M.', access: 'Bebas' },
-  { name: '/premium', desc: 'Lihat status layanan, aktifkan uji coba, serta beli Premium atau Pantauan.', access: 'Bebas' },
-  { name: '/channel', desc: 'Tetapkan channel ini sebagai channel Zenon-5M. Khusus admin server Discord dengan Premium aktif.', access: 'Admin' },
+  { name: '/bantuan', desc: 'Lihat panduan dan daftar perintah Zenon-5M.', access: 'Tanpa Premium' },
+  { name: '/premium', desc: 'Lihat status layanan, aktifkan uji coba, serta beli Premium atau Pantauan.', access: 'Tanpa Premium' },
+  { name: '/channel', desc: 'Tetapkan channel ini sebagai channel Zenon-5M. Khusus admin server Discord dengan Premium aktif.', access: 'Admin + Premium' },
 ] as const;
 
-export const features = [
-  { icon: '◉', title: 'Daftar pemain per server', body: '/player menampilkan daftar pemain yang online di server FiveM, disajikan bertahap per halaman supaya daftar panjang tetap enak dibaca.' },
-  { icon: '⌕', title: 'Cari berdasarkan nama', body: '/cari menemukan pemain dari namanya, jadi kamu langsung tahu dia online atau tidak tanpa menggulir seluruh daftar.' },
-  { icon: '#', title: 'Cari berdasarkan Slot ID', body: '/cari-id menemukan pemain berdasarkan Slot ID. Fitur ini berguna bagi admin yang sedang menangani laporan.' },
-  { icon: '✉', title: 'Notifikasi Pantauan lewat DM', body: 'Kamu akan menerima notifikasi DM saat pemain yang kamu pantau online atau offline. Pantauan adalah layanan terpisah untuk setiap pengguna.' },
-  { icon: '▦', title: 'Beragam server Indonesia', body: 'Zenon-5M mendukung pemantauan berbagai server FiveM Indonesia. Daftar server yang dapat dipantau tersedia pada bagian Server.' },
-  { icon: '◷', title: 'Pengingat masa aktif', body: 'Pengingat H-3 dan H-1 sebelum Premium atau Pantauan berakhir, plus status bot Online/Offline yang jelas.' },
-] as const;
+export const features: readonly { icon: 'users' | 'search' | 'hash' | 'bell' | 'server' | 'clock'; title: string; body: string }[] = [
+  { icon: 'users', title: 'Daftar pemain per server', body: '/player menampilkan daftar pemain yang online di server FiveM, disajikan bertahap per halaman supaya daftar panjang tetap enak dibaca.' },
+  { icon: 'search', title: 'Cari berdasarkan nama', body: '/cari menemukan pemain dari namanya, jadi kamu langsung tahu dia online atau tidak tanpa menggulir seluruh daftar.' },
+  { icon: 'hash', title: 'Cari berdasarkan Slot ID', body: '/cari-id menemukan pemain berdasarkan Slot ID. Fitur ini berguna bagi admin yang sedang menangani laporan.' },
+  { icon: 'bell', title: 'Notifikasi Pantauan lewat DM', body: 'Kamu akan menerima notifikasi DM saat pemain yang kamu pantau online atau offline. Pantauan adalah layanan terpisah untuk setiap pengguna.' },
+  { icon: 'server', title: 'Server FiveM Indonesia', body: 'Zenon-5M memantau server FiveM Indonesia yang sudah ditambahkan ke daftar pemantauan. Tanyakan server kamu di server support sebelum berlangganan.' },
+  { icon: 'clock', title: 'Pengingat masa aktif', body: 'Pengingat H-3 dan H-1 sebelum Premium atau Pantauan berakhir, plus status bot Online/Offline yang jelas.' },
+];
 
 export const faqs = [
   { q: 'Bagaimana uji coba gratis selama 3 hari bekerja?', a: 'Admin server Discord membuka /premium, kemudian mengaktifkan uji coba. Uji coba berlaku selama 3 hari dan hanya tersedia satu kali untuk server Discord yang belum pernah menggunakan Premium. Seluruh fitur Premium dapat digunakan, kecuali Pantauan. Tidak ada penagihan otomatis setelah masa uji coba berakhir.' },

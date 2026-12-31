@@ -1,9 +1,10 @@
 ---
 interface Props { name: string; desc: string; access: string }
 const { name, desc, access } = Astro.props;
+const accessClass = access === 'Premium' || access === 'Admin + Premium' ? 'premium' : access === 'Tanpa Premium' ? 'free' : '';
 ---
 <div class="cmd-row">
   <span class="cmd-name">{name}</span>
   <p class="cmd-desc">{desc}</p>
-  <span class="pill">{access}</span>
+  <span class:list={['access', accessClass]}>{access}</span>
 </div>

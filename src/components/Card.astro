@@ -1,5 +1,10 @@
 ---
-interface Props { class?: string }
-const { class: className = '' } = Astro.props;
+import Icon from './Icon.astro';
+interface Props { icon: 'users' | 'search' | 'hash' | 'bell' | 'server' | 'clock'; title: string; body: string; delay?: number }
+const { icon, title, body, delay = 0 } = Astro.props;
 ---
-<article class:list={['feat-card', className]}><slot /></article>
+<article class="feat-card reveal" style={`--d:${delay}s`}>
+  <div class="ico"><Icon name={icon} /></div>
+  <h3>{title}</h3>
+  <p>{body}</p>
+</article>

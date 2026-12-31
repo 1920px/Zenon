@@ -1,10 +1,8 @@
 ---
-import Chip from './Chip.astro';
-interface Props { eyebrow?: string; title: string; body?: string }
-const { eyebrow, title, body } = Astro.props;
+interface Props { title: string; body?: string; center?: boolean }
+const { title, body, center = false } = Astro.props;
 ---
-<div class="sec-head">
-  {eyebrow && <Chip>{eyebrow}</Chip>}
+<div class:list={['sec-head', 'reveal', center && 'center']}>
   <h2>{title}</h2>
   {body && <p>{body}</p>}
 </div>
