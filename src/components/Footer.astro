@@ -1,0 +1,24 @@
+---
+import { currentSiteEnv } from '../lib/env';
+const env = currentSiteEnv();
+---
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="/"><span class="mark" aria-hidden="true">Z</span>Zenon-5M</a>
+      <p>Bot Discord untuk memantau pemain server FiveM Indonesia. Premium untuk server Discord kamu, Pantauan untuk kamu sendiri.</p>
+    </div>
+    <div class="foot-links">
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href={env.supportInvite} target="_blank" rel="noopener noreferrer">Support Server</a>
+    </div>
+  </div>
+</footer>
+<style>
+  footer{padding:54px 0;border-top:3px solid var(--line);background:var(--band)}
+  .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+  .foot p{max-width:34em;color:var(--muted);font-weight:600;margin-top:14px}
+  .foot-links{display:grid;gap:10px;font-weight:800;align-content:start}
+  .foot-links a:hover{color:var(--accent)}
+</style>

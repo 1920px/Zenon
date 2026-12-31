@@ -1,0 +1,13 @@
+---
+interface Props { q: string; a: string }
+const { q, a } = Astro.props;
+---
+<details class="faq-item">
+  <summary>{q}</summary>
+  <p>{a}</p>
+</details>
+<style>
+  .faq-item{background:var(--card);color:var(--card-ink);border:3px solid var(--line);border-radius:18px;box-shadow:6px 6px 0 var(--shadow);padding:20px 24px}
+  .faq-item summary{cursor:pointer;font-weight:800;font-size:17px}
+  .faq-item p{margin-top:10px;color:var(--card-muted);font-weight:600}
+</style>

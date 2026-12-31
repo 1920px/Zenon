@@ -1,0 +1,9 @@
+---
+interface Props { name: string; desc: string; access: string }
+const { name, desc, access } = Astro.props;
+---
+<div class="cmd-row">
+  <span class="cmd-name">{name}</span>
+  <p class="cmd-desc">{desc}</p>
+  <span class="pill">{access}</span>
+</div>
